@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>病理学老师题库实战刷题网（44张真题原图 · 遮字盲测）</title>
+<title>病理学考场真题实战刷题网（彻底无字盲测 · 器官提示 · 打字判分）</title>
 <style>
   :root {
     --bg: #f6f5f1;
@@ -19,8 +19,10 @@
     --blue-soft: #eff6ff;
     --green: #15803d;
     --green-soft: #f0fdf4;
+    --green-border: #86efac;
     --amber: #b45309;
     --amber-soft: #fffbeb;
+    --amber-border: #fde68a;
     --radius: 14px;
     --shadow: 0 2px 10px rgba(28,25,23,.05);
   }
@@ -32,21 +34,21 @@
   }
   header {
     position: sticky; top: 0; z-index: 40;
-    background: rgba(255,255,255,.95); backdrop-filter: blur(10px);
+    background: rgba(255,255,255,.96); backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--border);
   }
-  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 18px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
   .head-top {
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
-    padding: 13px 0 10px;
+    padding: 12px 0 8px;
   }
-  h1 { margin: 0; font-size: 1.18rem; font-weight: 800; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  h1 { margin: 0; font-size: 1.16rem; font-weight: 800; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .badge {
     font-size: .72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px;
     background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-border);
   }
   .badge-blue { background: var(--blue-soft); color: var(--blue); border: 1px solid #bfdbfe; }
-  .sub { margin: 2px 0 0; font-size: .82rem; color: var(--muted); }
+  .sub { margin: 2px 0 0; font-size: .81rem; color: var(--muted); }
   .stats { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: .82rem; }
   .pill { padding: 4px 10px; border-radius: 999px; font-weight: 700; background: var(--soft); }
   .pill.ok { background: var(--green-soft); color: var(--green); }
@@ -55,20 +57,20 @@
   .tabs { display: flex; gap: 4px; overflow-x: auto; }
   .tab {
     border: none; background: transparent; cursor: pointer;
-    padding: 10px 15px; font-size: .92rem; font-weight: 700; color: var(--muted);
+    padding: 10px 14px; font-size: .9rem; font-weight: 700; color: var(--muted);
     border-bottom: 3px solid transparent; white-space: nowrap; transition: .15s;
   }
   .tab:hover { color: var(--text); }
   .tab.active { color: var(--primary); border-bottom-color: var(--primary); }
 
-  main { padding: 20px 0 64px; }
+  main { padding: 18px 0 64px; }
   .panel { display: none; }
   .panel.active { display: block; }
 
   .bar {
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
     background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 11px 14px; margin-bottom: 18px; box-shadow: var(--shadow);
+    padding: 11px 14px; margin-bottom: 16px; box-shadow: var(--shadow);
   }
   .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
   .chip {
@@ -77,38 +79,39 @@
   }
   .chip:hover { border-color: var(--primary); }
   .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-  .search {
-    padding: 7px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: .88rem; min-width: 210px; outline: none;
+  .search, .ans-input {
+    padding: 9px 13px; border: 1.5px solid var(--border); border-radius: 10px; font-size: .95rem; outline: none;
+    background: #fff; color: var(--text);
   }
-  .search:focus { border-color: var(--primary); }
+  .search { min-width: 210px; padding: 7px 12px; font-size: .88rem; }
+  .search:focus, .ans-input:focus { border-color: var(--primary); }
 
   .btn {
     border: 1px solid var(--border); background: var(--card); color: var(--text);
-    padding: 7px 13px; border-radius: 9px; font-size: .84rem; font-weight: 700; cursor: pointer; transition: .15s;
+    padding: 8px 14px; border-radius: 10px; font-size: .85rem; font-weight: 700; cursor: pointer; transition: .15s;
   }
   .btn:hover { border-color: var(--text); }
   .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
   .btn-primary:hover { background: #881337; }
-  .btn-ok { background: var(--green-soft); color: var(--green); border-color: #bbf7d0; }
-  .btn-warn { background: var(--amber-soft); color: var(--amber); border-color: #fde68a; }
+  .btn-ok { background: var(--green-soft); color: var(--green); border-color: var(--green-border); }
+  .btn-warn { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
 
-  /* Image with smart answer-label masks */
-  .img-stage {
-    position: relative; display: inline-block; width: 100%; background: #141416;
-    overflow: hidden; line-height: 0;
+  /* Exam Organ Banner */
+  .organ-banner {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+    color: #fff; padding: 12px 18px; border-radius: 12px; margin-bottom: 14px;
   }
-  .img-stage img { width: 100%; height: auto; display: block; }
-  .mask-box {
-    position: absolute;
-    background: rgba(17, 24, 39, 0.94);
-    backdrop-filter: blur(8px);
-    border: 1.5px dashed rgba(255,255,255,.42);
-    border-radius: 6px;
-    display: flex; align-items: center; justify-content: center;
-    color: rgba(255,255,255,.78); font-size: .74rem; font-weight: 700; line-height: 1.2;
-    pointer-events: none; transition: opacity .2s;
+  .organ-main { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .organ-label { font-size: .82rem; opacity: .82; font-weight: 600; }
+  .organ-name {
+    font-size: 1.18rem; font-weight: 800; letter-spacing: .02em;
+    background: #fbbf24; color: #1c1917; padding: 2px 12px; border-radius: 8px;
   }
-  .unmasked .mask-box { opacity: 0; }
+  .organ-kind {
+    font-size: .82rem; font-weight: 700; background: rgba(255,255,255,.16);
+    padding: 3px 10px; border-radius: 999px;
+  }
 
   /* Quiz layout */
   .quiz-card {
@@ -116,16 +119,30 @@
     border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow); overflow: hidden;
   }
   .quiz-head {
-    padding: 13px 18px; border-bottom: 1px solid var(--border); background: #fcfbf9;
+    padding: 12px 18px; border-bottom: 1px solid var(--border); background: #fcfbf9;
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
   }
   .quiz-body { padding: 18px; }
   .quiz-img-wrap {
-    max-width: 760px; margin: 0 auto 14px; border-radius: 12px; overflow: hidden;
-    background: #111; cursor: zoom-in;
+    max-width: 780px; margin: 0 auto 14px; border-radius: 12px; overflow: hidden;
+    background: #141416; cursor: zoom-in; text-align: center;
   }
-  .quiz-img-wrap .img-stage img { max-height: 480px; width: 100%; object-fit: contain; }
-  .quiz-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; }
+  .quiz-img-wrap img { max-width: 100%; max-height: 470px; object-fit: contain; display: block; margin: 0 auto; }
+
+  .input-row {
+    display: flex; gap: 8px; max-width: 600px; margin: 12px auto 0; flex-wrap: wrap;
+  }
+  .input-row .ans-input { flex: 1; min-width: 220px; }
+  .quiz-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 12px; }
+
+  .grade-banner {
+    padding: 11px 15px; border-radius: 10px; font-weight: 800; font-size: .96rem;
+    margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+  }
+  .grade-banner.ok { background: var(--green-soft); color: var(--green); border: 1.5px solid var(--green-border); }
+  .grade-banner.bad { background: var(--amber-soft); color: var(--amber); border: 1.5px solid var(--amber-border); }
+  .grade-banner.info { background: var(--blue-soft); color: var(--blue); border: 1.5px solid #bfdbfe; }
+
   .answer-box {
     margin-top: 16px; padding: 16px 18px; border-radius: 12px;
     background: var(--soft); border: 1px solid var(--border);
@@ -135,27 +152,41 @@
     padding: 9px 12px; border-radius: 9px; font-weight: 700; font-size: .92rem; margin: 8px 0 10px;
   }
   .kv { margin: 7px 0; font-size: .9rem; }
-  .kv strong { color: var(--text); }
+
+  /* Mock Exam */
+  .exam-nav { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .exam-dot {
+    width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--border);
+    background: #fff; font-weight: 700; font-size: .82rem; cursor: pointer;
+  }
+  .exam-dot.cur { border-color: var(--primary); background: var(--primary); color: #fff; }
+  .exam-dot.filled { background: var(--blue-soft); border-color: #93c5fd; color: var(--blue); }
+  .exam-dot.cur.filled { background: var(--primary); color: #fff; }
+  .exam-result-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 14px 16px; margin-bottom: 12px; display: grid; grid-template-columns: 180px 1fr; gap: 14px; align-items: start;
+  }
+  .exam-result-card img { width: 100%; height: 130px; object-fit: cover; border-radius: 8px; cursor: zoom-in; background: #141416; }
 
   /* Card Grid */
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 16px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(345px, 1fr)); gap: 16px; }
   .card {
     background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
     box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column;
   }
-  .card.mastered { border-color: #86efac; }
-  .card.wrong { border-color: #fcd34d; }
-  .card-img { position: relative; height: 225px; background: #141416; cursor: zoom-in; overflow: hidden; }
-  .card-img .img-stage { height: 100%; }
-  .card-img .img-stage img { width: 100%; height: 100%; object-fit: cover; }
+  .card.mastered { border-color: var(--green-border); }
+  .card.wrong { border-color: var(--amber-border); }
+  .card-img { position: relative; height: 220px; background: #141416; cursor: zoom-in; overflow: hidden; }
+  .card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .tag-tl {
     position: absolute; top: 9px; left: 9px; z-index: 5;
-    background: rgba(20,20,22,.82); color: #fff; font-size: .72rem; font-weight: 700;
-    padding: 3px 8px; border-radius: 999px;
+    background: rgba(20,20,22,.84); color: #fff; font-size: .72rem; font-weight: 700;
+    padding: 3px 9px; border-radius: 999px;
   }
-  .tag-br {
-    position: absolute; bottom: 8px; right: 8px; z-index: 5;
-    background: rgba(20,20,22,.75); color: #fff; font-size: .72rem; padding: 2px 7px; border-radius: 6px;
+  .tag-organ {
+    position: absolute; top: 9px; right: 9px; z-index: 5;
+    background: #fbbf24; color: #1c1917; font-size: .74rem; font-weight: 800;
+    padding: 2px 8px; border-radius: 6px;
   }
   .card-content { padding: 14px 16px; flex: 1; display: flex; flex-direction: column; gap: 7px; }
   .card-title { margin: 0; font-size: 1.02rem; font-weight: 800; }
@@ -173,9 +204,7 @@
   }
   .cmp-box h3 { margin: 0 0 12px; font-size: 1.04rem; color: var(--primary); }
   .cmp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
-  .cmp-item {
-    border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: #fcfbf9;
-  }
+  .cmp-item { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: #fcfbf9; }
   .cmp-item img { width: 100%; height: 190px; object-fit: cover; display: block; cursor: zoom-in; background: #141416; }
   .cmp-meta { padding: 10px 12px; }
   .cmp-meta h4 { margin: 0 0 4px; font-size: .92rem; }
@@ -193,16 +222,17 @@
 
   /* Lightbox */
   .lb {
-    position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,.9);
+    position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,.92);
     display: none; align-items: center; justify-content: center; flex-direction: column; padding: 18px;
   }
   .lb.open { display: flex; }
   .lb img { max-width: 95vw; max-height: 82vh; border-radius: 8px; }
   .lb-cap { color: #f5f5f4; margin-top: 10px; font-size: .92rem; text-align: center; }
 
-  @media (max-width: 640px) {
+  @media (max-width: 660px) {
     .grid { grid-template-columns: 1fr; }
-    .quiz-img-wrap .img-stage img { max-height: 320px; }
+    .quiz-img-wrap img { max-height: 320px; }
+    .exam-result-card { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -212,76 +242,90 @@
   <div class="wrap">
     <div class="head-top">
       <div>
-        <h1>病理学老师题库实战刷题网 <span class="badge">44张真题实拍 + 4项补全</span></h1>
-        <p class="sub">基于老师《病理实习资料.ppt》题库实拍原图 · 盲测自动遮挡答案标题 · 专属辨认口诀</p>
+        <h1>病理学考场真题实战网 <span class="badge">彻底物理去字 · 器官提示作答</span></h1>
+        <p class="sub">完全还原考场流程：看彻底去字纯图 + 老师提示器官名称 → 自己填写病变答案 → 自动判分复盘</p>
       </div>
       <div class="stats">
         <span class="pill ok" id="stMaster">已掌握 0/48</span>
         <span class="pill warn" id="stWrong">错题本 0</span>
-        <button class="btn" id="btnReset">重置进度</button>
+        <button class="btn" id="btnReset" style="padding:5px 10px;font-size:.78rem;">重置</button>
       </div>
     </div>
     <div class="tabs">
-      <button class="tab active" data-tab="quiz">🎯 真题盲测刷题（自动遮字）</button>
-      <button class="tab" data-tab="browse">📚 全部题库详解与辨认 (48)</button>
-      <button class="tab" data-tab="compare">⚖️ 8组高危易混原图对比</button>
-      <button class="tab" data-tab="table">⚡ 考前3分钟一页速查表</button>
+      <button class="tab active" data-tab="quiz">🎯 考场盲测练习（给器官+填答案）</button>
+      <button class="tab" data-tab="exam">📝 全真模拟考（10/20题交卷判分）</button>
+      <button class="tab" data-tab="browse">📚 全部题库详解 (48)</button>
+      <button class="tab" data-tab="compare">⚖️ 8组易混对比</button>
+      <button class="tab" data-tab="table">⚡ 3分钟速查表</button>
     </div>
   </div>
 </header>
 
 <main class="wrap">
-  <!-- TAB 1: QUIZ (DEFAULT!) -->
+  <!-- TAB 1: SINGLE QUESTION EXAM PRACTICE -->
   <section class="panel active" id="panel-quiz">
     <div class="bar">
       <div class="row" id="qPoolBtns">
-        <button class="chip active" data-pool="bank">🔥 老师题库原图 (44)</button>
+        <button class="chip active" data-pool="bank">🔥 老师题库 (44)</button>
         <button class="chip" data-pool="bank_slide">🔬 题库切片/组合</button>
         <button class="chip" data-pool="bank_gross">🫀 题库纯大体</button>
-        <button class="chip" data-pool="unlabeled">⚡ 无标题纯真题 (4)</button>
         <button class="chip" data-pool="all">全集含目录补全 (48)</button>
         <button class="chip" data-pool="wrong">★ 仅刷错题本</button>
       </div>
       <div class="row">
-        <label class="chip" style="display:flex;align-items:center;gap:6px;">
-          <input type="checkbox" id="chkMask" checked /> 遮挡图上答案标题
-        </label>
         <button class="btn" id="btnShuffle">🔀 随机打乱</button>
       </div>
     </div>
     <div class="quiz-card" id="quizBox"></div>
   </section>
 
-  <!-- TAB 2: BROWSE -->
+  <!-- TAB 2: FULL MOCK EXAM -->
+  <section class="panel" id="panel-exam">
+    <div class="bar">
+      <div class="row">
+        <strong>全真考场模拟：</strong>
+        <button class="btn btn-primary" onclick="startExam(10, true)">抽 10 题（老师题库）</button>
+        <button class="btn" onclick="startExam(20, true)">抽 20 题（老师题库）</button>
+        <button class="btn" onclick="startExam(20, false)">抽 20 题（含目录补全48题）</button>
+      </div>
+      <div class="row" id="examStatus"></div>
+    </div>
+    <div id="examStage"></div>
+  </section>
+
+  <!-- TAB 3: BROWSE -->
   <section class="panel" id="panel-browse">
     <div class="bar">
       <div class="row" id="bFilters">
         <button class="chip active" data-f="all">全部 (48)</button>
-        <button class="chip" data-f="bank">🔥 仅老师题库 (44)</button>
-        <button class="chip" data-f="slide">🔬 病理切片</button>
-        <button class="chip" data-f="gross">🫀 大体标本</button>
-        <button class="chip" data-f="both">🔬+🫀 组合图</button>
+        <button class="chip" data-f="bank">🔥 老师题库 (44)</button>
+        <button class="chip" data-f="slide">🔬 切片</button>
+        <button class="chip" data-f="gross">🫀 大体</button>
+        <button class="chip" data-f="both">🔬+🫀 组合</button>
         <button class="chip" data-f="总论">总论</button>
         <button class="chip" data-f="分论">分论</button>
         <button class="chip" data-f="wrong">★ 错题本</button>
       </div>
       <div class="row">
         <label class="chip" style="display:flex;align-items:center;gap:6px;">
+          <input type="checkbox" id="chkBlindBrowse" /> 预览无字盲测图
+        </label>
+        <label class="chip" style="display:flex;align-items:center;gap:6px;">
           <input type="checkbox" id="chkBlur" /> 默背遮字
         </label>
-        <input class="search" type="search" id="searchBox" placeholder="搜病名、角化珠、马蹄、假小叶…" />
+        <input class="search" type="search" id="searchBox" placeholder="搜器官、病名、特征…" />
       </div>
     </div>
     <div class="grid" id="cardGrid"></div>
   </section>
 
-  <!-- TAB 3: COMPARE -->
+  <!-- TAB 4: COMPARE -->
   <section class="panel" id="panel-compare"></section>
 
-  <!-- TAB 4: TABLE -->
+  <!-- TAB 5: TABLE -->
   <section class="panel" id="panel-table">
     <div class="bar">
-      <div><strong>考前 3 分钟一页过一遍</strong>（点击任意行可查看原图放大）</div>
+      <div><strong>考前 3 分钟一页速查</strong>（点击任意行弹出清晰原图）</div>
       <div class="row">
         <button class="chip active" id="tblAll">全部 48 题</button>
         <button class="chip" id="tblBank">仅老师题库 44 题</button>
@@ -290,7 +334,7 @@
     <div class="tbl-wrap">
       <table>
         <thead>
-          <tr><th>编号</th><th>类型</th><th>病变名称</th><th>一秒辨认口诀（实拍专属）</th><th>必写踩分要点</th></tr>
+          <tr><th>编号</th><th>考场器官提示</th><th>类型</th><th>标准答案</th><th>一秒辨认口诀</th><th>必写踩分要点</th></tr>
         </thead>
         <tbody id="tblBody"></tbody>
       </table>
@@ -304,8 +348,8 @@
 </div>
 
 <script>
-const DATA = {"items": [{"id": "T01", "kind": "slide", "section": "总论", "from_bank": true, "name": "肝细胞气球样变性", "masks": [[22, 55, 45, 50], [0, 0, 50, 14]], "cue": "肝细胞胀成透明白气球，但【细胞核仍在正中间】，右侧紧挨粉红正常肝细胞(N)对比", "features": "深蓝底竖版高倍 H&E 切片：左上方大片肝细胞显著肿大变圆、胞质高度疏松透亮如气球，紫黑细胞核仍居中悬空；右下方为体积较小、胞质粉红的正常肝细胞（标 N）形成鲜明对比。", "recognize": "与「脂肪肝」最核心的区别：气球样变是水肿，【细胞核居中】；脂肪肝是脂滴把核挤到胞膜边上成戒指状。", "official": "肝细胞体积增大，胞质透亮、淡染，重度水肿时细胞膨大如气球，称为气球样变性（ballooning degeneration）。", "diff": "易混：脂肪肝（核偏位、边缘锐利圆空泡）。", "img": "images/q01.jpg", "orig_file": "1797236168823.jpg"}, {"id": "T02", "kind": "both", "section": "总论", "from_bank": true, "name": "脂肪肝（大体+镜下组合）", "masks": [[0, 62, 38, 18]], "cue": "左：肿大边缘钝圆、泛黄油腻的肝脏；右：紫红肝组织满屏圆形白泡泡（像泡泡纸）", "features": "左侧上下两张大体（橙黄油腻肝切面 + 体积增大、边缘圆钝、淡黄光滑完整肝）；右侧 H&E 镜下见大量大小不一、边界清亮的圆形空白脂滴空泡。", "recognize": "记住“左黄胖肝 + 右白泡泡筛网”，镜下脂滴空泡边界极锐利，细胞核被挤到边缘。", "official": "大体：肝脏体积略增大或正常，边缘较钝，包膜光滑（新鲜切制可见包膜外翻），肝组织呈黄色、油腻感、质地均匀。镜下：细胞内边界整齐圆形空泡，苏丹Ⅲ染橘红。", "diff": "易混：槟榔肝（切面红黄相间，不是均匀纯黄）；肝气球样变（核居中、胞质絮状透亮）。", "img": "images/q02.jpg", "orig_file": "1797236168780.jpg"}, {"id": "T03", "kind": "both", "section": "总论", "from_bank": true, "name": "肝脂肪变性（脂肪肝 · 鹅黄切面）", "masks": [[0, 0, 46, 18]], "cue": "深蓝底上一大块通体【鹅黄色/鲜黄色油腻肝切面】 + 右下角紫底白泡泡镜下插图", "features": "深蓝背景大幅展示鲜黄色油腻状肝切面大体标本，质地均匀无红点；右下角叠放 H&E 镜下插图，紫红肝实质内散在及成片圆形空白脂滴空泡。", "recognize": "看到“纯鹅黄大肝片 + 右下白泡泡插图”，毫不犹豫选脂肪肝/肝脂肪变性。", "official": "肝组织均匀呈黄色，边缘较钝，切面油腻感；镜下肝细胞内大量大小不等圆形空泡，核挤向一侧。", "diff": "对比槟榔肝：本图是均匀鲜黄，没有紫红色淤血斑点。", "img": "images/q03.jpg", "orig_file": "1797236168789.jpg"}, {"id": "T04", "kind": "slide", "section": "总论", "from_bank": true, "name": "脾小动脉玻璃样变（图1 · 亮粉玻璃球）", "masks": [], "cue": "满屏蓝紫小圆点（脾白髓淋巴细胞）正中间嵌着一颗【亮粉色均质无结构玻璃球】，右上留小窄孔", "features": "高倍 H&E 切片（无标题原图）：视野正中为一个极其醒目的圆形均质亮粉红色无结构团块（显著增厚的脾中央小动脉壁），右上方仅残留偏心狭窄小管腔，四周密布蓝紫淋巴细胞。", "recognize": "无文字纯切片高频真题！抓住“蓝紫小圆点海洋 + C位均质亮粉大厚圈/偏心针眼管腔”= 脾小动脉玻璃样变。", "official": "脾小动脉管壁增厚、变硬，镜下血管壁为均匀一致红染的无结构样物质，管腔狭窄甚至闭塞。", "diff": "易混：结核肉芽肿（背景是空网肺泡，且有多核朗格汉斯巨细胞，不是均匀粉红小动脉壁）。", "img": "images/q04.jpg", "orig_file": "1797236168805.jpg"}, {"id": "T05", "kind": "slide", "section": "总论", "from_bank": true, "name": "脾小动脉玻璃样变（图2 · 玫瑰红甜甜圈）", "masks": [[0, 18, 66, 16]], "cue": "黑紫密集淋巴细胞正中央一个【厚壁玫瑰红均质甜甜圈】，管腔狭小", "features": "高倍 H&E 切片：背景为极其密集的深紫黑色小淋巴细胞，正中央横切面为一枚管壁明显均匀增厚、呈深红/玫瑰红均质玻璃样的环形小动脉，中央残留狭小灰白管腔。", "recognize": "深紫黑淋巴细胞海洋正中一个厚壁红染均质圆环（甜甜圈），秒定脾小动脉玻璃样变。", "official": "脾小动脉管壁增厚、变硬，呈均质红染无结构样物质，管腔狭窄甚至闭塞（高血压/糖尿病常见）。", "diff": "与 T04 为同一病变的两个不同视野，均以“淋巴细胞背景 + 厚壁均质红染小动脉”秒认。", "img": "images/q05.jpg", "orig_file": "1797236168814.jpg"}, {"id": "T06", "kind": "slide", "section": "总论", "from_bank": true, "name": "支气管黏膜鳞状上皮化生", "masks": [[0, 48, 50, 16], [42, 34, 34, 15]], "cue": "同一段上皮【左半边带纤毛柱状栅栏，右半边突然变成多层叠瓦鳞状上皮】，上A模式图+下B切片", "features": "经典上下对照图：A 为蓝绿色细胞模式图（左高柱状纤毛上皮过渡至右复层扁平上皮）；B 为紫红 H&E 切片，左半假复层纤毛柱状上皮，右半移行为多层复层鳞状上皮，固有层见炎细胞浸润。", "recognize": "看到“上模式图 A + 下实拍切片 B”且左右上皮截然变身（柱状→复层鳞状），秒选支气管黏膜鳞状上皮化生。", "official": "a) 细、小支气管管腔扩张；b) 部分支气管黏膜上皮由假复层纤毛柱状上皮移行变为复层鳞状上皮细胞；c) 黏膜固有层内淋巴细胞、浆细胞浸润。", "diff": "注意化生是良性适应性改变，细胞无异型性、不突破基底膜，区别于鳞状细胞癌。", "img": "images/q06.jpg", "orig_file": "1797236168798.jpg"}, {"id": "T07", "kind": "both", "section": "总论", "from_bank": true, "name": "肾贫血性梗死 / 肾凝固性坏死（大体+镜下）", "masks": [[0, 52, 48, 18]], "cue": "左：黑底纵肾皮质土黄梗死区（下垂输尿管）；右：淡粉【幽灵肾小球(G)】轮廓在但核全消失", "features": "左侧黑底纵向肾标本，皮质大部呈灰白/土黄色贫血性坏死；右下为 H&E 镜下图，中央见 1 个轮廓尚存但细胞核完全消失、一片淡粉红的坏死肾小球（标 G），周围肾小管亦核溶解仅剩粉红轮廓。", "recognize": "镜下最核心特征是“肾小球和肾小管轮廓还在，但蓝紫细胞核全没了、变成淡粉幽灵”（凝固性坏死金标准）。", "official": "切面坏死区灰白楔形（尖向肾门底向被膜），周边充血出血带；镜下呈凝固性坏死——核消失、肾小球与肾小管结构轮廓尚存。", "diff": "易混：心肌梗死（同样核消失轮廓存，但心肌是长条分支纤维，本片能认出圆球状肾小球和圆形肾小管）。", "img": "images/q07.jpg", "orig_file": "1797236168754.jpg"}, {"id": "T08", "kind": "gross", "section": "总论", "from_bank": true, "name": "肾贫血性梗死（经典楔形大体）", "masks": [[0, 0, 52, 16]], "cue": "黑底棕褐肾切面左上角一块边界极其锐利的【土黄色倒三角形/楔形斑块】，尖向肾门底向被膜", "features": "黑底水平放置肾脏切面，左上方皮质区可见 1 个极其典型的土黄色/灰白色楔形（三角形）梗死灶，底朝被膜、尖向肾门，边缘伴暗红充血出血带。", "recognize": "肾切面上最标志的“土黄倒三角”，边缘带暗红充血边，秒定肾贫血性梗死。", "official": "肾切面见灰白色或黄白色楔形或不规则形梗死灶，尖端朝向肾门，基底朝向肾被膜，周围有暗红色充血出血带。", "diff": "易混：慢性肾盂肾炎瘢痕肾（表面是多个大小不等凹陷瘢痕变形，不是新鲜土黄楔形灶）。", "img": "images/q08.jpg", "orig_file": "1797236168763.jpg"}, {"id": "T09", "kind": "gross", "section": "总论", "from_bank": true, "name": "足坏疽 · 干性坏疽（图1 · 黑底五趾）", "masks": [[0, 0, 55, 18]], "cue": "纯黑背景上正面展示截断前足，【五个脚趾干瘪发黑炭化皱缩】+ 正下方白色厘米标尺", "features": "纯黑背景正面展示截断前足及五趾，趾端呈黑褐色干枯皱缩炭化样改变，底部断端见黄色脂肪与骨截面，下方配白色标尺。", "recognize": "黑底五个黑炭化干瘪脚趾 + 白色标尺，一眼秒定足坏疽（干性坏疽）。", "official": "病变足皮肤呈黑褐色，干燥、皱缩，失去正常光泽，与健康组织分界较清。", "diff": "干性坏疽（动脉阻、静脉通、干燥分界清） vs 湿性坏疽（动静脉均阻、肿胀湿润分界不清）。", "img": "images/q09.jpg", "orig_file": "1797236168719.jpg"}, {"id": "T10", "kind": "gross", "section": "总论", "from_bank": true, "name": "足坏疽 · 糖尿病足干性坏疽（图2 · 白底侧面）", "masks": [[0, 0, 56, 16]], "cue": "白布底侧面一整只脚：【前半截漆黑干枯，后半截棕红，交界线如刀切】", "features": "蓝黑 PPT 中央嵌白布底侧面截肢足标本，前足至足中部通体漆黑干枯皱缩，与后方踝/足跟棕红组织之间分界线极其清晰锐利。", "recognize": "记住“白底侧脚，前黑后红界线如刀切”，典型干性坏疽分界清楚的特征。", "official": "病变足皮肤黑褐色、干燥皱缩、失光泽，与健康组织分界较清（Fe²⁺ + H₂S → 硫化铁黑褐色）。", "diff": "与 T09 同为足干性坏疽。", "img": "images/q10.jpg", "orig_file": "1797236168729.jpg"}, {"id": "T11", "kind": "both", "section": "总论", "from_bank": true, "name": "慢性肝淤血 · 槟榔肝（大体+镜下）", "masks": [[0, 55, 45, 22]], "cue": "左上：拱形肝切面【红褐色与灰黄色相间麻点花纹】似槟榔；右下：血窦撑满红细胞、肝索挤成细条", "features": "左上拱形肝切面密布红褐与灰黄相间斑驳条纹（槟榔切面样）；右下 H&E 高倍镜下见肝血窦极度扩张充满红细胞，紫红肝细胞索受压变窄萎缩。", "recognize": "大体看“红黄相间麻点/条纹（红=中央淤血，黄=周边脂肪变）”，区别于纯黄的脂肪肝。", "official": "切面见均匀弥漫分布的紫红色小点（肝小叶中央区），周围呈灰黄色（小叶边缘区），部分融合呈红黄相间条索状，极似槟榔切面；肝静脉扩张。", "diff": "易混：脂肪肝（均匀黄色无紫红小点）；肝硬化（表面颗粒结节、镜下假小叶）。", "img": "images/q11.jpg", "orig_file": "1797236168771.jpg"}, {"id": "T12", "kind": "gross", "section": "总论", "from_bank": true, "name": "肠出血性坏死 / 湿性坏疽（图1 · 术中大肠袢）", "masks": [[0, 0, 62, 20]], "cue": "油亮高度肿胀的【暗紫黑红色盘曲小肠袢】 + 鲜黄肠系膜脂肪 + 顶部银色止血钳", "features": "新鲜术中大体照：中上部大片盘曲肿胀、湿润油亮的暗紫褐色/黑红色坏死小肠袢，上方正中一把银色止血钳，下方对比淡粉红正常肠段与鲜黄肠系膜脂肪。", "recognize": "油亮发黑肿胀的盘曲肠管 + 银色止血钳 + 黄脂肪，秒定肠出血性坏死（湿性坏疽）。", "official": "a) 肠管失光泽呈暗红色，管径增粗壁变薄，浆膜少许渗出物；b) 与健康肠段无明显分界；c) 肠系膜血管扩张充血、部分灰黑色。", "diff": "出血性梗死三条件：严重淤血 + 组织疏松 + 丰富吻合支/双重血供。", "img": "images/q12.jpg", "orig_file": "1797236168736.jpg"}, {"id": "T13", "kind": "gross", "section": "总论", "from_bank": true, "name": "肠出血性坏死 / 湿性坏疽（图2 · 三图拼版）", "masks": [[0, 12, 76, 15]], "cue": "三张发黑发紫、肿胀反光的盘曲小肠袢拼图（含离体漆黑盘曲肠团）", "features": "蓝黑 PPT 拼排 3 张小肠出血性坏死图：左上同 T12 止血钳图，右上高度肿胀反光黑紫盘曲肠袢特写，中下浅蓝底离体漆黑坏死肠团。", "recognize": "只要看到“肿胀油亮、黑紫暗红的盘曲肠管”，无论单图还是三拼都是肠出血性坏死。", "official": "肠管暗红失光泽、管径增粗壁变薄、与健康肠段无明显分界、肠系膜血管扩张淤血。", "diff": "与 T12 为同一病变多角度展示。", "img": "images/q13.jpg", "orig_file": "1797236168746.jpg"}, {"id": "T14", "kind": "both", "section": "总论", "from_bank": true, "name": "混合血栓（图1 · 大体黑箭头+红粉珊瑚镜下）", "masks": [[0, 52, 48, 20]], "cue": "镜下左淡紫血管壁、右大红血栓，鲜红血海里漂着【淡粉色珊瑚礁/波浪条带（血小板小梁）】", "features": "左上为红褐剖开血管/心腔大体（黑箭头指暗红栓子）；右下 H&E 切片左为淡紫血管壁，右为鲜红红细胞区穿插多条淡粉均质珊瑚状血小板小梁，呈红白/红粉相间层状。", "recognize": "看到“大红海洋里漂着淡粉色珊瑚礁条带（边缘镶蓝点中性粒）”并贴着血管壁，秒定混合血栓。", "official": "a) 红色区域与淡红色小梁状结构相间呈分层状；b) 淡红色小梁为血小板，边缘有中性粒细胞附着；c) 梁间红染纤维素网罗红细胞及少量白细胞。", "diff": "白色血栓（纯血小板）、红色血栓（纯红细胞纤维素）、混合血栓（红白分层珊瑚小梁）。", "img": "images/q14.jpg", "orig_file": "1797236168690.jpg"}, {"id": "T15", "kind": "both", "section": "总论", "from_bank": true, "name": "混合血栓（图2 · 左上暗红管腔+右下层状切片）", "masks": [[0, 0, 38, 18]], "cue": "蓝黑底两图：左上暗红血管腔大体 + 右下镜下【粉白波浪珊瑚条纹与深红血细胞层层交替】", "features": "左上切开暗红褐色血管腔大体；右下 H&E 镜下最左侧淡粉紫血管壁，右侧管腔内粉红均质珊瑚/波浪状血小板小梁与深红红细胞交替层状排列。", "recognize": "同 T14，抓住镜下“紧贴血管壁 + 粉白珊瑚小梁与深红区层状交替”。", "official": "红色区域与淡红色血小板小梁相间呈分层状，小梁边缘中性粒细胞附着，梁间纤维素网罗红细胞。", "diff": "见于静脉延续性血栓体部。", "img": "images/q15.jpg", "orig_file": "1797236168710.jpg"}, {"id": "T16", "kind": "slide", "section": "总论", "from_bank": true, "name": "结核肉芽肿 · 朗格汉斯巨细胞（图1 · 双圆结节）", "masks": [[0, 0, 42, 16], [76, 12, 82, 22]], "cue": "左侧蕾丝网状白肺泡 + 中右两个淡粉圆球“毛线球”，圆心正中坐着【深紫马蹄形多核巨细胞】", "features": "中倍 H&E 切片：左侧蕾丝网状空白正常肺泡腔，中右侧两个紧邻的圆形边界清楚淡紫粉上皮样细胞结节，正中结节圆心赫然坐着 1 个深紫马蹄形/花环状核的朗格汉斯多核巨细胞。", "recognize": "“左肺泡白网 + 右淡粉圆球 + 圆心马蹄铁多核巨细胞”= 结核肉芽肿！", "official": "肺组织散在结核结节：中央干酪样坏死，一个或多个朗格汉斯巨细胞（多核沿边缘呈花环/马蹄形），周围环形/放射状类上皮细胞（冬瓜/黄瓜核），外层成纤维细胞及淋巴细胞。", "diff": "易混：肉芽组织（无干酪坏死、无朗格汉斯巨细胞，而是大量垂直新生毛细血管）。", "img": "images/q16.jpg", "orig_file": "1797236168681.jpg"}, {"id": "T17", "kind": "slide", "section": "总论", "from_bank": true, "name": "结核肉芽肿 · 朗格汉斯巨细胞（图2 · 无标题纯切片）", "masks": [], "cue": "“左肺泡空网、右圆球靶心”——右侧同心圆大结节正中嵌着【马蹄形/环形核朗格汉斯巨细胞】", "features": "低中倍紫白色调 H&E 切片（无标题原图）：左侧网状空白正常肺泡腔，右侧中央 1 个边界清楚的圆形同心圆状肉芽肿结节，正中清晰可见马蹄形/环形核朗格汉斯巨细胞。", "recognize": "无文字纯切片高频真题！一看“半边肺泡空网 + 半边圆结节靶心马蹄多核巨细胞”，直接锁定结核肉芽肿。", "official": "中央干酪样坏死 + 朗格汉斯巨细胞（花环/马蹄形多核）+ 放射状类上皮细胞 + 外周淋巴细胞与成纤维细胞。", "diff": "与 T16 为同类典型视野，注意背熟朗格汉斯巨细胞和类上皮细胞的形态描述。", "img": "images/q17.jpg", "orig_file": "1797236168699.jpg"}, {"id": "T18", "kind": "gross", "section": "总论", "from_bank": true, "name": "食管癌（大体四型 · 2×2 四宫格）", "masks": [[42, 76, 20, 10], [88, 2, 22, 12], [88, 72, 26, 12]], "cue": "四格纵剖食管：左上【挖坑溃疡型】、右上【长蘑菇蕈伞型】、左下【厚壁烂肉髓质型】、右下【勒细沙漏缩窄型】", "features": "2×2 四宫格食管癌大体：左上浅蓝底椭圆形隆起伴中央凹陷（溃疡型）；右上深蓝底左侧突出蘑菇状肿块（蕈伞型）；左下灰白底管壁增厚伴中央黑褐坏死（髓质型）；右下深蓝底中段环形勒紧呈沙漏状（缩窄型）。", "recognize": "记住四字口诀“坑（溃疡）、菇（蕈伞）、厚（髓质）、腰（缩窄）”，纵剖食管四宫格即食管癌。", "official": "a) 髓质型：壁均匀增厚、切面灰白质软似脑髓；b) 蕈伞型：卵圆扁平如蘑菇突入腔；c) 溃疡型：外形不整边缘隆起底凹凸深达肌层；d) 缩窄型：累及全周形成环形狭窄。", "diff": "区分直肠癌三大分型（隆起型、溃疡型、浸润型）；食管癌是四大分型。", "img": "images/q18.jpg", "orig_file": "1797236168665.jpg"}, {"id": "T19", "kind": "both", "section": "总论", "from_bank": true, "name": "溃疡型食管鳞癌（大体+镜下）", "masks": [[0, 20, 60, 15]], "cue": "左：纵条纹食管壁中央挖出【发黑纵行深坑】；右：紫蓝间质里成条成巢乱钻的异型鳞癌细胞", "features": "左图纵剖红褐色食管大体，纵行黏膜皱襞中段见深在暗黑色纵行凹陷溃疡；右图高倍紫蓝 H&E 切片，纤维间质中见条索/巢状浸润的异型鳞癌细胞，核大深染多形。", "recognize": "纵条纹食管中间一个黑深坑（左）+ 紫蓝浸润鳞癌巢（右）= 溃疡型食管鳞癌。", "official": "大体：溃疡外形不整、边缘隆起、底凹凸不平深达肌层；镜下：大小不一癌巢，异型性明显，分化好者见角化珠和细胞间桥。", "diff": "对比胃溃疡（边缘整齐如刀切、底干净、皱襞放射状）。", "img": "images/q19.jpg", "orig_file": "1797236168644.jpg"}, {"id": "T20", "kind": "slide", "section": "总论", "from_bank": true, "name": "食管鳞状细胞癌（C位双涡旋角化珠）", "masks": [[0, 0, 48, 16]], "cue": "视野正中央一个超大、极鲜艳的【粉红/桃红色同心圆洋葱皮（角化珠/癌珠）】", "features": "单张高倍 H&E 切片：视野 C 位一个大型紫蓝鳞癌巢内含极其醒目的粉红色“双叶/心形”同心圆层状角化珠（癌珠），外周包绕多边形棘细胞，间质见大量蓝黑淋巴细胞。", "recognize": "全题库最好认的一张切片！看到 C 位超大鲜红“洋葱皮同心圆”，一秒锁定高分化食管鳞状细胞癌。", "official": "边界清楚的癌巢 + 纤维间质淋巴细胞浸润；癌巢外周似基底细胞，中间棘层细胞（可见细胞间桥），中央角化形成圆形/椭圆形角化珠（内可见紫蓝钙盐沉积）。", "diff": "鳞癌看【实性癌巢+角化珠+细胞间桥】；腺癌看【恶性腺管+多层+无杯状细胞】。", "img": "images/q20.jpg", "orig_file": "1797236168656.jpg"}, {"id": "T21", "kind": "both", "section": "总论", "from_bank": true, "name": "肠腺瘤（带蒂桑葚大体 + 蘑菇状纵切切片）", "masks": [[0, 0, 35, 16]], "cue": "左(a)：肠褶上长出【带细长蒂的桑葚/蘑菇息肉】；右(b)：低倍纵切像一棵【长蒂(S)+紫红密腺树冠(A)的大蘑菇】", "features": "经典双图拼版（本张为清晰正拍版，同 1797236168606.jpg）：左图 a 为黄褐肠黏膜带蒂分叶状息肉（A 瘤体、S 蒂）；右图 b 为低倍 H&E 纵切面，粉白纤维血管蒂 S 覆正常黏膜，上方伞盖 A 为密集增生腺管。", "recognize": "记住“左桑葚带蒂 + 右蘑菇大树（A/S标注）”，界限清楚、不浸润肌层 = 肠腺瘤。", "official": "大体注意蒂或基底部界限是否清楚；镜下增生腺体大小不一，但上皮基本单层、核位于基底部、多杯状细胞、核/浆比正常、核分裂像少。", "diff": "对比 T22/T23 肠腺癌（宽基浸润肌层、多层极性消失、无杯状细胞）。", "img": "images/q21.jpg", "orig_file": "1797236168635.jpg"}, {"id": "T22", "kind": "both", "section": "总论", "from_bank": true, "name": "肠腺癌 / 直肠癌（菜花大体 + 浸润切片）", "masks": [[36, 72, 28, 18]], "cue": "左上：肠壁上【红褐色菜花肿块】；右下：镜下右半整齐栅栏正常黏膜、左半鼓包乱浸润 + 右下高倍小嵌图", "features": "左上灰褐剖开肠管大体，黏膜面隆起红褐色菜花/蕈伞状肿块伴出血坏死；右下低倍 H&E 切片右侧保留正常竖条肠黏膜，左侧隆起并向下浸润呈杂乱癌组织，右下角嵌高倍异型腺管图。", "recognize": "看到“肠壁红褐菜花 + 低倍一侧正常黏膜突变浸润癌 + 右下高倍小方框”，即肠腺癌。", "official": "大体分隆起型、溃疡型（火山口状、围堤隆起）、浸润型（环状狭窄）；镜下恶性腺管浸润黏膜下层和肌层，多层、极性消失、核大深染、核分裂多、无杯状细胞。", "diff": "对比肠腺瘤：这里没有细长良性蒂，而是直接向下破坏浸润深层。", "img": "images/q22.jpg", "orig_file": "1797236168615.jpg"}, {"id": "T23", "kind": "slide", "section": "总论", "from_bank": true, "name": "直肠腺癌（高倍异型腺管全幅切片）", "masks": [[0, 74, 24, 14]], "cue": "满屏【大小悬殊、歪瓜裂枣、深紫厚壁恶性腺管】（核乱堆叠、无杯状细胞），左右边缘带特大空泡腺腔", "features": "单张全幅紫红 H&E 切片（中倍）：大小不一、形态极不规则的癌性腺管浸润于纤维间质，腺上皮复层排列、核大深染极性紊乱（背靠背/共壁），左右两缘各见巨大囊状扩张腺腔。", "recognize": "紫红全幅“歪瓜裂枣深紫腺管 + 无清爽杯状细胞 + 左右缘巨囊腔”= 直肠腺癌。", "official": "(1) 腺管状癌巢深染不规则、浸润黏膜下层及肌层；(2) 多层异型性明显；(3) 极性消失；(4) 核大深染核/浆比增大；(5) 病理性核分裂；(6) 无杯状细胞。", "diff": "与肠腺瘤 6 条特征逐项相反，务必成对背诵！", "img": "images/q23.jpg", "orig_file": "1797236168595.jpg"}, {"id": "T24", "kind": "gross", "section": "总论", "from_bank": true, "name": "家族性腺瘤性息肉病（FAP · 老师题库拓展图）", "masks": [[82, 16, 68, 16]], "cue": "整段结肠黏膜密密麻麻铺满上百颗【红褐色鹅卵石/玉米粒样息肉】，毫无平坦正常黏膜", "features": "左右两段剖开结肠大体：左绿底多发散在暗褐隆起息肉；右黑底整段肠腔铺满数百枚大小不一的红褐色息肉，呈“鹅卵石/地毯样”外观。", "recognize": "老师题库里唯一一张“密恐级满屏小肉球肠管”，秒认家族性腺瘤性息肉病（FAP，癌变率极高）。", "official": "常染色体显性遗传（APC 基因突变），大肠黏膜出现数百至数千枚腺瘤性息肉，几乎 100% 最终恶变为大肠癌。", "diff": "区别于单发肠腺瘤（仅孤立 1 个带蒂息肉）。", "img": "images/q24.jpg", "orig_file": "1797236168625.jpg"}, {"id": "T25", "kind": "gross", "section": "分论", "from_bank": true, "name": "心肌梗死（心脏横切面大体）", "masks": [[72, 0, 42, 24]], "cue": "蓝底+黑底两张【横切心脏面包圈】，厚壁左心室壁出现大片【灰白色/灰黄色地图状失血梗死/瘢痕区】", "features": "双图拼版（本张为清晰无手版，同 1797236168567.jpg）：左上蓝底双室横切面，左心室游离壁大片灰黄/灰白透壁梗死灶；右下黑底深褐左心室横切面，前壁见条带状灰白瘢痕/梗死区。", "recognize": "看到“两张横切心脏圆环，厚壁左心室发白泛黄一片”，秒定心肌梗死。", "official": "镜下（切片必背）：a) 浅红梗死区心肌细胞核消失、心肌横纹消失，但心肌组织轮廓尚存；b) 周边可见出血，肌纤维间有中性粒细胞浸润。", "diff": "左冠状动脉前降支供血区（左室前壁、心尖、室间隔前 2/3）最好发。", "img": "images/q25.jpg", "orig_file": "1797236168587.jpg"}, {"id": "T26", "kind": "slide", "section": "分论", "from_bank": true, "name": "大叶性肺炎（双图镜下 · 满屏纤维素网）", "masks": [[0, 62, 26, 12]], "cue": "左：肺泡壁完整但所有腔内均匀【下黑雨（中性粒）】；右：高倍满屏【蜘蛛网（细丝状纤维素）】", "features": "黑线分隔左右两张 H&E 切片：左中倍肺泡壁菲薄完整，全部肺泡腔弥漫均匀塞满密集紫黑中性粒细胞；右高倍满视野交织成网的紫粉纤维素丝，网眼中散在中性粒与巨噬细胞。", "recognize": "“肺泡壁完整 + 全屏均匀填满 + 高倍满屏纤维素蜘蛛网（无破坏性细支气管中心）”= 大叶性肺炎（灰色肝样变期）。", "official": "a) 肺泡壁结构可辨、肺泡间隔未破坏；b) 肺泡腔基本成分为大量细丝状纤维素 + 大量红细胞（红肝期）或中性粒细胞（灰肝期）；c) 肺泡壁毛细血管扩张充血。", "diff": "对比小叶性肺炎（T27）：小叶性中央有破坏的细支气管、灶状分布、纤维素少。", "img": "images/q26.jpg", "orig_file": "1797236168576.jpg"}, {"id": "T27", "kind": "both", "section": "分论", "from_bank": true, "name": "小叶性肺炎（大体斑片 + 细支气管中心镜下）", "masks": [[0, 58, 28, 12]], "cue": "左：黑底褐色肺切面散在灰黄小斑片；右：镜下正中【一根塞满深紫脓细胞的扭曲细支气管】", "features": "左黑底褐色肺切面散在灰黄/黄褐斑片实变灶；右中低倍 H&E 切片正中见一根管腔扩张、黏膜破坏且塞满紫蓝中性粒细胞的细支气管，周围肺泡散在充盈炎细胞，左上角见红染充血血管。", "recognize": "镜下死盯正中间那根“塞满紫脓的细支气管” + 灶状分布（不如大叶性均匀）= 小叶性肺炎。", "official": "a) 病变以细支气管为核心，低倍见多个病灶；b) 细支气管及周围肺泡充满大量中性粒细胞、红细胞及脱落上皮，纤维素较少；c) 周围伴代偿性肺过度充气或肺不张。", "diff": "易混：大叶性肺炎（无细支气管中心，肺泡壁完整，大量纤维素网）。", "img": "images/q27.jpg", "orig_file": "1797236168557.jpg"}, {"id": "T28", "kind": "both", "section": "分论", "from_bank": true, "name": "肺癌 · 中央型肺鳞癌（肺门大体 + 角化珠镜下）", "masks": [[0, 0, 54, 42]], "cue": "右：墨绿底【纵剖气管软骨环旁紧贴一个鸡蛋大灰白实性球】；左下：癌巢带洋葱皮角化珠", "features": "右墨绿底肺门大体，纵行剖开的褐色气管/主支气管（软骨环横纹清晰）旁紧贴鸡蛋大灰白实性球形肿块（中央带炭末黑点）；左下 H&E 鳞癌巢左端见同心圆角化珠。", "recognize": "看到“墨绿底气管软骨环 + 肺门灰白大圆球 + 左下角化珠”，秒定中央型肺癌（鳞癌）。", "official": "a) 观察与肺门和大支气管关系；b) 分中央型、周围型、弥漫型；c) 观察大小、形状、颜色、质地、边界；d) 检查支气管和肺门淋巴结是否肿大转移。", "diff": "中央型多为鳞癌/小细胞癌；周围型多为腺癌。", "img": "images/q28.jpg", "orig_file": "1797236168547.jpg"}, {"id": "T29", "kind": "gross", "section": "分论", "from_bank": true, "name": "胃溃疡（良性 · 放射状皱襞大体）", "masks": [[0, 0, 32, 16]], "cue": "右图绿底灰褐胃黏膜中央深坑【插着一根细红签】，周围粗大皱襞呈【车轮/菊花状向心放射】", "features": "蓝黑底并排两张胃黏膜大体：左为鲜红新鲜标本，中央凹陷溃疡周围皱襞放射状集中；右为绿底灰褐固定标本，中央深溃疡插细红签，周围皱襞呈典型车轮状向心聚拢。", "recognize": "绿底灰褐胃黏膜 + 中央深坑插红签 + 车轮放射状皱襞 = 良性胃溃疡！", "official": "胃小弯近幽门处圆/椭圆形溃疡，直径 <2cm，边缘整齐状如刀切，较深，底部平坦干净，周围黏膜皱襞自溃疡向四周呈放射状排列。", "diff": "对比恶性溃疡：>2cm、火山口状、边缘围堤隆起、底凹凸不平、皱襞中断。", "img": "images/q29.jpg", "orig_file": "1797236168537.jpg"}, {"id": "T30", "kind": "slide", "section": "分论", "from_bank": true, "name": "胃消化性溃疡（低倍全景深坑 · 四层结构）", "masks": [], "cue": "低倍全景一个从黏膜一路挖穿到肌层的巨大【V字形深谷/大坑】，两侧悬着深紫黏膜断崖", "features": "极低倍全景 H&E 切片（无标题原图）：顶部中央宽大深陷的 V/U 形溃疡大坑，两侧肩部为深紫黑正常胃黏膜，坑底深达肌层，自上而下依次见渗出、坏死、肉芽组织及断裂肌层/瘢痕。", "recognize": "无文字纯切片必考真题！一眼看到正上方“大 V 字深坑 + 两岸深紫黏膜悬崖”，秒选胃消化性溃疡，答题务必默写【四层结构】！", "official": "胃消化性溃疡四层结构（由内向外）：① 炎性渗出层 → ② 坏死组织层 → ③ 肉芽组织层 → ④ 陈旧瘢痕组织层。", "diff": "看到深坑别只写“溃疡”，一定要把【炎症/渗出、坏死、肉芽组织、瘢痕】四层写全！", "img": "images/q30.jpg", "orig_file": "1797236168529.jpg"}, {"id": "T31", "kind": "gross", "section": "分论", "from_bank": true, "name": "慢性结石性胆囊炎（图1 · 双图满袋多面石子）", "masks": [[0, 0, 36, 16]], "cue": "切开的囊袋里塞满一堆【黄绿色或棕褐色多面体小石子】，囊壁灰白增厚", "features": "左右双图（同 1797236168520.jpg）：左蓝底纵剖袋状胆囊塞满数十颗黄绿多面小石子；右绿底厚壁胆囊含十余颗棕褐光滑多面结石，囊壁灰白增厚。", "recognize": "敞开的口袋里满满当当一堆多面体小石头，全题库独一份，秒定慢性结石性胆囊炎。", "official": "a) 胆囊壁增厚、变硬、浆膜粗糙；b) 胆囊腔变小、黏膜萎缩；c) 腔内见胆固醇性结石或色素石。", "diff": "注意写出“胆囊壁增厚变硬 + 腔小黏膜萎缩 + 胆固醇石/色素石”三条。", "img": "images/q31.jpg", "orig_file": "1797236168500.jpg"}, {"id": "T32", "kind": "gross", "section": "分论", "from_bank": true, "name": "慢性结石性胆囊炎（图2 · 蓝底黑箭头厚壁）", "masks": [[82, 22, 56, 16]], "cue": "蓝底敞开的红褐大口袋躺着一窝【黑褐色鹅卵石】，顶部【黑箭头】直指增厚的灰白胆囊壁", "features": "蓝底单张横置剖开膨大红褐胆囊，顶部黑色箭头指向明显灰白增厚的囊壁，黏膜灰白粗糙，腔内散在多颗深棕/黑褐色类圆形结石。", "recognize": "黑箭头指厚壁 + 腔内一窝黑褐色圆石子 = 慢性结石性胆囊炎。", "official": "胆囊壁增厚变硬、浆膜粗糙、黏膜萎缩、腔内见胆固醇结石或色素结石。", "diff": "与 T31 同为慢性结石性胆囊炎。", "img": "images/q32.jpg", "orig_file": "1797236168509.jpg"}, {"id": "T33", "kind": "gross", "section": "分论", "from_bank": true, "name": "急性化脓性阑尾炎（大体 · 紫黑肥香蕉）", "masks": [[0, 0, 44, 16]], "cue": "浅青白底一条肿成【紫黑色肥香蕉/胖蚯蚓】的阑尾，凹侧挂着一坨橙黄脂肪系膜，右下角粗字 cm", "features": "浅青白底显著肿胀增粗、弯曲呈香蕉状的阑尾，远端灰紫/暗褐发黑，浆膜无光泽、覆灰白脓苔及扩张血管，凹侧附橙黄色阑尾系膜脂肪。", "recognize": "“肿胀紫黑肥蚯蚓 + 橙黄系膜脂肪 + 灰白脓苔”，秒定急性化脓性阑尾炎。", "official": "阑尾显著肿胀，浆膜面高度充血，表面覆以化脓性渗出物。", "diff": "区别于肠出血性坏死（后者是大段盘曲小肠袢，本图是孤立一条小香蕉状阑尾）。", "img": "images/q33.jpg", "orig_file": "1797236168490.jpg"}, {"id": "T34", "kind": "slide", "section": "分论", "from_bank": true, "name": "急性化脓性阑尾炎（镜下 · 满屏紫蓝中性粒）", "masks": [], "cue": "有含杯状细胞的肠黏膜但破溃缺损，整片视野被密密麻麻【紫蓝点点（中性粒细胞）】淹没", "features": "中低倍紫蓝色调 H&E 切片（无标题原图）：左上及底部残存肠型黏膜上皮与杯状细胞腺体，黏膜明显缺损溃疡，右侧及管腔内铺满极其密集的深蓝紫点状中性粒细胞浸润与脓性渗出。", "recognize": "无文字纯切片高频真题！看到“残存肠杯状细胞黏膜 + 黏膜破溃 + 漫山遍野深紫蓝中性粒海洋”，秒选急性化脓性阑尾炎。", "official": "阑尾横切面全层（黏膜、黏膜下、肌层、浆膜）充血疏松、弥漫大量中性粒细胞浸润；腔内纤维蛋白性脓性渗出，黏膜上皮坏死脱落，黏膜下水肿，浆膜附脓细胞。", "diff": "区别于肠腺癌（腺癌是异型大核深染腺管，本片是满屏小点状中性粒细胞化脓浸润）。", "img": "images/q34.jpg", "orig_file": "1797236168468.jpg"}, {"id": "T35", "kind": "slide", "section": "分论", "from_bank": true, "name": "肝硬化假小叶（图1 · 花生形圆岛）", "masks": [[0, 0, 32, 16]], "cue": "低倍紫蓝切片中，宽阔纤维间隔把肝细胞严密包成【大大小小的圆岛/花生岛】（中央静脉缺如或偏位）", "features": "低倍 H&E 切片整体紫蓝色调：中央偏左一个大花生/肾形、右上一个圆形粉紫肝细胞团块（假小叶），四周被宽阔淡染/蓝染纤维间隔严密包绕，间隔内密布深蓝炎细胞。", "recognize": "看到“宽纤维带把肝组织切成孤立圆岛/花生岛”，一秒锁定肝硬化假小叶！", "official": "a) 正常肝小叶结构破坏，假小叶形成及纤维组织增生；b) 假小叶内肝细胞排列紊乱，中央静脉可有可无或偏位，或有两条以上；c) 假小叶周边纤维间隔宽窄不一。", "diff": "易混：结核肉芽肿（背景是空网肺泡，圆球里有马蹄形多核巨细胞）；假小叶是全肝被纤维间隔切分。", "img": "images/q35.jpg", "orig_file": "1797236168431.jpg"}, {"id": "T36", "kind": "both", "section": "分论", "from_bank": true, "name": "肝硬化假小叶（图2 · 颗粒硬肝+假小叶拼图）", "masks": [[0, 62, 38, 22]], "cue": "左上：黑底表面密布均匀细小颗粒的【硬疙瘩肝】；右下：纤维间隔包绕的【花生岛假小叶】", "features": "拼贴页：左上角黑底暗褐色肝脏大体，表面密布均匀细小结节（颗粒状）；右下主体为与 T35 相同的低倍 H&E 假小叶切片。", "recognize": "表面全是均匀小疙瘩的硬肝 + 花生圆岛假小叶同框，秒定肝硬化。", "official": "正常肝小叶破坏、假小叶形成及纤维组织增生；中央静脉缺如、偏位或两条以上；纤维间隔宽窄不一。", "diff": "与 T35 同为肝硬化假小叶。", "img": "images/q36.jpg", "orig_file": "1797236168449.jpg"}, {"id": "T37", "kind": "gross", "section": "分论", "from_bank": true, "name": "慢性肾盂肾炎 · 瘢痕肾（图1 · 大坑大包畸形肾）", "masks": [[76, 0, 48, 18]], "cue": "右图绿底鲜红褐肾表面满是【宽大不规则深凹陷大坑（粗大瘢痕畸形）】，左图见连着主动脉的萎缩肾", "features": "左右双图：左灰底见淡黄剖开腹主动脉（带粥样斑块）左侧连着明显萎缩、表面凹凸不平的暗红小肾；右绿底鲜红褐肾表面特写，见宽大不规则深凹陷瘢痕、呈分叶状畸形。", "recognize": "肾表面不是均匀细沙粒，而是像被啃过一样的“大坑大包、分叶凹凸畸形”= 慢性肾盂肾炎（瘢痕肾）。", "official": "单侧或双侧不对称受累，表面出现大而不规则凹陷性瘢痕（多见于上下极），切面病变不均，肾盏和肾盂因瘢痕牵拉变形，肾盂黏膜粗糙。", "diff": "区别于慢性肾小球肾炎（双侧对称细颗粒固缩肾、肾盂不变形）。", "img": "images/q37.jpg", "orig_file": "1797236168398.jpg"}, {"id": "T38", "kind": "gross", "section": "分论", "from_bank": true, "name": "慢性肾盂肾炎 · 瘢痕肾（图2 · 蓝底暗褐变形小肾）", "masks": [[0, 0, 45, 16], [24, 52, 46, 56]], "cue": "蓝底单张暗褐色萎缩变形小肾，轮廓呈【粗大波浪凹凸】，下极灰白瘢痕+肾盂变形，配 5cm 竖标尺", "features": "蓝底暗褐色肾纵切/外形标本，整体萎缩变形呈粗大波浪凹凸，下极见灰白纤维瘢痕及变形肾盂，皮髓分界不清，右侧配 0–5cm 竖标尺。", "recognize": "蓝底暗褐波浪形小肾 + 下极灰白瘢痕 + 5cm 竖标尺 = 慢性肾盂肾炎。", "official": "表面大而不规则瘢痕、两侧不对称、皮髓界不清、肾盂肾盏变形。", "diff": "与 T37 同为慢性肾盂肾炎。", "img": "images/q38.jpg", "orig_file": "1797236168414.jpg"}, {"id": "T39", "kind": "gross", "section": "分论", "from_bank": true, "name": "多发性子宫平滑肌瘤（图1 · 剖开子宫满壁肉丸子）", "masks": [[82, 52, 46, 16]], "cue": "蓝底纵剖梨形子宫壁内外长满多个【边界极清、圆滚滚的灰白肉丸子】，顶部两颗巨大融合结节", "features": "蓝底纵剖子宫标本，肌壁间、黏膜下及浆膜下可见多个大小不等、边界清楚的灰白/粉白球形结节，顶部两巨大融合结节，宫腔内突入两颗小圆球。", "recognize": "梨形子宫里里外外塞满圆滚滚、边界一刀切的灰白肉球 = 多发性子宫平滑肌瘤。", "official": "子宫肌壁间、黏膜下或浆膜下见多个大小不等球形结节，境界清楚、质韧，切面灰白见旋涡状或编织状条纹，无包膜，周围肌层受压。", "diff": "切记【无真正包膜】（仅受压肌层形成假包膜），切面呈旋涡/编织状。", "img": "images/q39.jpg", "orig_file": "1797236168366.jpg"}, {"id": "T40", "kind": "gross", "section": "分论", "from_bank": true, "name": "子宫平滑肌瘤（图2 · 单发巨球+多发双图）", "masks": [[0, 0, 52, 16]], "cue": "左：纵剖子宫底部一个对半切开的【巨大红褐球形肌瘤（像两半大蘑菇）】；右：多发肉丸子宫横置", "features": "左右双图蓝底，下方均有白色标尺：左为纵剖子宫底部巨大单发红褐色球形肌瘤对半剖开；右为 T39 同款多发子宫肌瘤横置图。", "recognize": "完整子宫纵切面 + 边界极其清晰的大圆球/多发圆球结节 = 子宫平滑肌瘤。", "official": "境界清楚、质韧、切面灰白旋涡/编织状、无包膜；可伴黏液变性或红色变性。", "diff": "与 T39 同为子宫平滑肌瘤。", "img": "images/q40.jpg", "orig_file": "1797236168382.jpg"}, {"id": "T41", "kind": "gross", "section": "分论", "from_bank": true, "name": "葡萄胎（成串晶莹灰白水葡萄）", "masks": [[0, 0, 40, 16]], "cue": "右图黑底特写：【成串晶莹剔透、大小不等的灰白半透明水葡萄】；左图红褐出血绒毛配白标尺", "features": "左右双图：左蓝底成堆红褐出血性绒毛组织（密布小水泡，配 1–7cm 标尺）；右黑底特写见成串半透明灰白薄壁水泡，大小不等、蒂相连。", "recognize": "全题库最具画面感！看到右图成串“灰白半透明水葡萄”，零犹豫选葡萄胎。", "official": "a) 分完全性与部分性葡萄胎；b) 绒毛水肿呈半透明水泡，大小不一（直径 0.5–3.0cm），其间由纤维结缔组织相连。", "diff": "镜下三大特征顺便记住：绒毛间质水肿 + 血管消失 + 滋养层细胞增生。", "img": "images/q41.jpg", "orig_file": "1797236168350.jpg"}, {"id": "T42", "kind": "gross", "section": "分论", "from_bank": true, "name": "畸胎瘤（囊腔内装满黑头发+黄油膏）", "masks": [[0, 0, 42, 16], [82, 10, 80, 16]], "cue": "切开的卵巢囊肿像【装着一团黑灰色乱头发 + 黄色皮脂油膏的袋子】，旁边常带小子宫", "features": "左右双图（蓝底与绿底）：左对半剖开卵巢囊性肿物，腔内充满灰黄油脂/皮脂样物和灰黑毛发团；右图左侧带子宫附件、右侧为打开的含黑灰毛发团大囊肿。", "recognize": "看到“囊袋里塞着一团黑头发+黄油膏”，全题库唯一长头发的标本，秒定卵巢畸胎瘤！", "official": "椭圆形表面光滑，切面囊状，内充满淡黄色皮脂及毛发，囊壁一侧见结节状突起（头节），毛发、牙齿自该突起长出。", "diff": "含 2–3 个胚层组织；成熟性畸胎瘤为良性（皮样囊肿）。", "img": "images/q42.jpg", "orig_file": "1797236168329.jpg"}, {"id": "T43", "kind": "gross", "section": "分论", "from_bank": true, "name": "乳腺癌（图1 · 灰白蟹足硬块浸润橙黄脂肪）", "masks": [[0, 0, 32, 16]], "cue": "鲜艳的【橙黄色乳腺脂肪】里长出一块边界不清的【灰白色放射/蟹足状硬块】，上方带褐色皮肤", "features": "三图拼贴（绿底灰褐乳腺切面 + 蓝底右侧灰白肿块浸润黄脂肪 + 底部蓝底新鲜橙黄脂肪中灰白质硬蟹足状肿块且上方带皮肤）。", "recognize": "“橙黄油花里伸出灰白蟹足硬块 + 上方皮肤”，秒定乳腺癌！", "official": "切面乳腺实质内灰白色肿块，边缘欠规则，呈放射状浸润周围组织，质地中等/硬，部分见灰白细颗粒状坏死灶；晚期乳头内陷、皮肤橘皮样外观或溃破。", "diff": "记住体表两大征象：乳头内陷（牵拉大导管）、橘皮样变（真皮淋巴管癌栓阻塞水肿）。", "img": "images/q43.jpg", "orig_file": "1797236168270.jpg"}, {"id": "T44", "kind": "gross", "section": "分论", "from_bank": true, "name": "乳腺癌（图2 · 灰白浸润脂肪 + 乳头皮肤溃烂）", "masks": [[0, 0, 32, 16], [76, 48, 50, 20]], "cue": "左：灰白肿块不规则钻进橙黄脂肪；右：体表【乳头周围皮肤溃烂、结节隆起与凹陷】", "features": "左右双图：左蓝底乳腺切面灰白致密肿块不规则浸润橙黄脂肪；右体表照见乳头周围皮肤溃烂、结节状隆起与凹陷。", "recognize": "左图灰白浸润黄脂肪 + 右图体表乳头皮肤溃烂结节，双图同框即乳腺癌。", "official": "晚期可见乳头内陷、橘皮样皮肤或溃破糜烂；切面灰白肿块放射状浸润乳腺脂肪组织。", "diff": "与 T43 同为乳腺癌。", "img": "images/q44.jpg", "orig_file": "1797236168296.jpg"}, {"id": "B01", "kind": "slide", "section": "总论", "from_bank": false, "name": "肉芽组织（目录必考补充 · 教材原图）", "masks": [], "cue": "浅表大量【垂直于表面平行排列的新生毛细血管】 + 梭形成纤维细胞 + 炎细胞；深部胶原增多", "features": "（本项在 14 页目录总论切片第 5，本次 47 张屏拍未拍到，以第 10 版教材图 2-5 补齐）薄壁新生毛细血管内皮肿大突向管腔，与创面垂直排列，间质疏松含成纤维细胞与炎细胞。", "recognize": "看到“一排排垂直向上的薄壁小血管 + 梭形成纤维细胞”，且没有干酪坏死和多核巨细胞 = 肉芽组织。", "official": "主要由成纤维细胞及新生毛细血管组成；浅表毛细血管与表面垂直、结构疏松、较多炎细胞浸润；深部渐紧密、血管缩小减少、胶原纤维增多。", "diff": "千万别和「结核肉芽肿」混为一谈！", "img": "images/q45.jpg", "orig_file": "S05_肉芽组织_镜下低倍.jpg"}, {"id": "B02", "kind": "slide", "section": "总论", "from_bank": false, "name": "脂肪瘤（目录必考补充 · 课程PPT原图）", "masks": [], "cue": "满视野【蜂巢/肥皂泡样大透明空泡】，核被压扁挤到胞膜边缘几乎看不见，间有粉红纤维间隔分叶", "features": "（14 页目录总论切片第 8，以肿瘤二 PPT p16 原图补齐）似成熟脂肪组织，呈不规则分叶状，纤维间隔厚薄不均，瘤细胞大而空泡透亮。", "recognize": "像一片极其清爽的“白色大肥皂泡蜂巢”，核被压到边缘成细线，有纤维包膜分叶 = 脂肪瘤。", "official": "镜下似正常脂肪组织，呈不规则分叶状，有纤维间隔，肿瘤细胞大、胞浆透明空泡状，核被脂滴挤到胞膜边缘以致不明显。", "diff": "对比脂肪肝：脂肪肝在紫红肝细胞索背景里出空泡；脂肪瘤满视野全是密排透明大脂肪细胞。", "img": "images/q46.jpg", "orig_file": "S08_脂肪瘤_镜下.jpg"}, {"id": "B03", "kind": "gross", "section": "总论", "from_bank": false, "name": "Krukenberg 瘤（目录必考补充 · 课程PPT原图）", "masks": [], "cue": "【双侧卵巢对称性实性肿大呈肾形/卵圆形】，表面光滑保持卵巢轮廓（胃印戒细胞癌转移）", "features": "（14 页目录总论大体第 9，以第 13 章 PPT p116 原图补齐）双侧卵巢显著实性增大呈肾形，表面光滑灰白，切面实性胶冻样。", "recognize": "成对对称肿大的“大肾形实性卵巢”= Krukenberg 瘤（胃印戒细胞癌种植转移到卵巢）。", "official": "胃印戒细胞癌转移到卵巢（经典种植性转移代表）。", "diff": "作业名词解释必考词！", "img": "images/q47.jpg", "orig_file": "G09_Krukenberg瘤_大体.jpg"}, {"id": "B04", "kind": "gross", "section": "分论", "from_bank": false, "name": "主动脉粥样硬化（目录必考补充 · 课程PPT原图）", "masks": [], "cue": "剖开主动脉内膜面满布【黄色脂纹、灰白蜡滴状纤维斑块、隆起灰黄粥样斑块】及溃疡/钙化", "features": "（14 页目录分论大体第 2，以第 07 章 PPT p15 原图补齐）主动脉纵剖内膜面散在黄白色隆起斑块、蜡滴状纤维斑块及粥瘤溃疡、出血、钙化。", "recognize": "长条纵剖大动脉内膜上坑坑洼洼铺满“黄色斑块 + 瓷白蜡滴 + 破溃出血”= 主动脉粥样硬化。", "official": "早期黄色脂纹 → 灰黄/灰白蜡滴状纤维斑块 → 纤维帽+深层黄色粥糜样物的粥样斑块 → 继发斑块内出血、破裂溃疡或钙盐沉着。", "diff": "好发主动脉后壁及分支开口，腹主动脉最重。", "img": "images/q48.jpg", "orig_file": "G11_主动脉粥样硬化_粥样斑块大体.jpg"}], "comparisons": [{"title": "高危对照 1：肝气球样变 vs 脂肪肝 vs 槟榔肝 vs 肝硬化假小叶（四大肝病变！）", "items": [{"label": "肝气球样变 (T01)", "img": "images/q01.jpg", "key": "核在正中间！胞质透亮如气球，旁有粉红正常肝细胞"}, {"label": "脂肪肝 (T02)", "img": "images/q02.jpg", "key": "大体均匀纯黄油腻；镜下边界锐利圆空泡、核挤向边缘"}, {"label": "槟榔肝 (T11)", "img": "images/q11.jpg", "key": "大体红黄相间麻点（红=中央淤血，黄=周边脂肪变）"}, {"label": "肝硬化假小叶 (T35)", "img": "images/q35.jpg", "key": "宽纤维间隔把肝切成一个个孤立花生/圆岛，中央静脉偏位或缺如"}]}, {"title": "高危对照 2：大叶性肺炎 vs 小叶性肺炎（呼吸系统必考双雄）", "items": [{"label": "大叶性肺炎 (T26)", "img": "images/q26.jpg", "key": "肺泡壁完整未破坏 + 全屏均匀填满 + 高倍满屏纤维素蜘蛛网"}, {"label": "小叶性肺炎 (T27)", "img": "images/q27.jpg", "key": "正中一根塞满深紫脓细胞的破坏细支气管 + 灶状分布 + 纤维素少"}]}, {"title": "高危对照 3：肠腺瘤 vs 直肠腺癌 vs FAP（肠道良恶性三兄弟）", "items": [{"label": "肠腺瘤 (T21)", "img": "images/q21.jpg", "key": "孤立带细长蒂桑葚 + 蘑菇纵切(A/S)，单层有杯状细胞不浸润"}, {"label": "直肠腺癌 (T23)", "img": "images/q23.jpg", "key": "歪瓜裂枣深紫厚壁腺管，多层极性消失、浸润肌层、无杯状细胞"}, {"label": "家族性腺瘤性息肉病 FAP (T24)", "img": "images/q24.jpg", "key": "整段结肠密布上百颗红褐鹅卵石样息肉，毫无平坦正常黏膜"}]}, {"title": "高危对照 4：食管鳞状细胞癌 vs 直肠腺癌（鳞癌 vs 腺癌）", "items": [{"label": "食管鳞状细胞癌 (T20)", "img": "images/q20.jpg", "key": "实性癌巢 C 位超大鲜粉红同心圆【角化珠】 + 细胞间桥"}, {"label": "直肠腺癌 (T23)", "img": "images/q23.jpg", "key": "恶性【腺管腔】结构 + 多层紊乱大核 + 无杯状细胞"}]}, {"title": "高危对照 5：肾贫血性梗死 vs 慢性肾盂肾炎瘢痕肾（两大肾大体）", "items": [{"label": "肾贫血性梗死 (T08)", "img": "images/q08.jpg", "key": "棕褐肾切面左上角一块边界锐利的【土黄色倒三角形/楔形灶】"}, {"label": "慢性肾盂肾炎瘢痕肾 (T37)", "img": "images/q37.jpg", "key": "表面满是宽大不规则深凹陷大坑（粗大瘢痕畸形）、双肾不对称"}]}, {"title": "高危对照 6：结核肉芽肿 vs 脾小动脉玻璃样变（无标题纯切片高频混！）", "items": [{"label": "结核肉芽肿 (T17)", "img": "images/q17.jpg", "key": "左半边空白肺泡网 + 右半边圆结节靶心嵌【马蹄形多核巨细胞】"}, {"label": "脾小动脉玻璃样变 (T04)", "img": "images/q04.jpg", "key": "满屏蓝紫小圆点（淋巴细胞）正中一颗【亮粉均质无结构厚壁圆环】"}]}, {"title": "高危对照 7：胃溃疡（良性） vs 急性化脓性阑尾炎（消化道两大镜下无标题真题）", "items": [{"label": "胃消化性溃疡 (T30)", "img": "images/q30.jpg", "key": "低倍全景巨大 V 字深坑 + 两侧深紫黏膜断崖（必背四层结构！）"}, {"label": "急性化脓性阑尾炎 (T34)", "img": "images/q34.jpg", "key": "残存肠杯状细胞黏膜破溃 + 漫山遍野深紫蓝中性粒细胞海洋"}]}, {"title": "高危对照 8：足干性坏疽 vs 肠湿性坏疽/出血性梗死", "items": [{"label": "足干性坏疽 (T10)", "img": "images/q10.jpg", "key": "四肢末端、干燥皱缩漆黑、与健康组织【分界线如刀切】"}, {"label": "肠湿性坏疽/出血性坏死 (T12)", "img": "images/q12.jpg", "key": "内脏肠袢、油亮肿胀暗紫黑红、与健康肠段【分界不清】"}]}]};
-const STORE = "pathology_teacher_bank_20261214_v1";
+const DATA = {"items": [{"id": "T01", "kind": "slide", "section": "总论", "from_bank": true, "name": "肝细胞气球样变性", "cue": "肝细胞胀成透明白气球，但【细胞核仍在正中间】，右侧紧挨粉红正常肝细胞(N)对比", "features": "深蓝底竖版高倍 H&E 切片：左上方大片肝细胞显著肿大变圆、胞质高度疏松透亮如气球，紫黑细胞核仍居中悬空；右下方为体积较小、胞质粉红的正常肝细胞（标 N）形成鲜明对比。", "recognize": "与「脂肪肝」最核心的区别：气球样变是水肿，【细胞核居中】；脂肪肝是脂滴把核挤到胞膜边上成戒指状。", "official": "肝细胞体积增大，胞质透亮、淡染，重度水肿时细胞膨大如气球，称为气球样变性（ballooning degeneration）。", "diff": "易混：脂肪肝（核偏位、边缘锐利圆空泡）。", "img": "images/q01.jpg", "orig_file": "1797236168823.jpg", "organ": "肝", "accept": ["气球样变", "肝气球样变", "肝细胞气球样变", "细胞水肿", "水样变"], "blind": "blind/q01.jpg"}, {"id": "T02", "kind": "both", "section": "总论", "from_bank": true, "name": "脂肪肝（大体+镜下组合）", "cue": "左：肿大边缘钝圆、泛黄油腻的肝脏；右：紫红肝组织满屏圆形白泡泡（像泡泡纸）", "features": "左侧上下两张大体（橙黄油腻肝切面 + 体积增大、边缘圆钝、淡黄光滑完整肝）；右侧 H&E 镜下见大量大小不一、边界清亮的圆形空白脂滴空泡。", "recognize": "记住“左黄胖肝 + 右白泡泡筛网”，镜下脂滴空泡边界极锐利，细胞核被挤到边缘。", "official": "大体：肝脏体积略增大或正常，边缘较钝，包膜光滑（新鲜切制可见包膜外翻），肝组织呈黄色、油腻感、质地均匀。镜下：细胞内边界整齐圆形空泡，苏丹Ⅲ染橘红。", "diff": "易混：槟榔肝（切面红黄相间，不是均匀纯黄）；肝气球样变（核居中、胞质絮状透亮）。", "img": "images/q02.jpg", "orig_file": "1797236168780.jpg", "organ": "肝", "accept": ["脂肪肝", "肝脂肪变", "脂肪变性"], "blind": "blind/q02.jpg"}, {"id": "T03", "kind": "both", "section": "总论", "from_bank": true, "name": "肝脂肪变性（脂肪肝 · 鹅黄切面）", "cue": "深蓝底上一大块通体【鹅黄色/鲜黄色油腻肝切面】 + 右下角紫底白泡泡镜下插图", "features": "深蓝背景大幅展示鲜黄色油腻状肝切面大体标本，质地均匀无红点；右下角叠放 H&E 镜下插图，紫红肝实质内散在及成片圆形空白脂滴空泡。", "recognize": "看到“纯鹅黄大肝片 + 右下白泡泡插图”，毫不犹豫选脂肪肝/肝脂肪变性。", "official": "肝组织均匀呈黄色，边缘较钝，切面油腻感；镜下肝细胞内大量大小不等圆形空泡，核挤向一侧。", "diff": "对比槟榔肝：本图是均匀鲜黄，没有紫红色淤血斑点。", "img": "images/q03.jpg", "orig_file": "1797236168789.jpg", "organ": "肝", "accept": ["脂肪肝", "肝脂肪变", "脂肪变性"], "blind": "blind/q03.jpg"}, {"id": "T04", "kind": "slide", "section": "总论", "from_bank": true, "name": "脾小动脉玻璃样变（图1 · 亮粉玻璃球）", "cue": "满屏蓝紫小圆点（脾白髓淋巴细胞）正中间嵌着一颗【亮粉色均质无结构玻璃球】，右上留小窄孔", "features": "高倍 H&E 切片（无标题原图）：视野正中为一个极其醒目的圆形均质亮粉红色无结构团块（显著增厚的脾中央小动脉壁），右上方仅残留偏心狭窄小管腔，四周密布蓝紫淋巴细胞。", "recognize": "无文字纯切片高频真题！抓住“蓝紫小圆点海洋 + C位均质亮粉大厚圈/偏心针眼管腔”= 脾小动脉玻璃样变。", "official": "脾小动脉管壁增厚、变硬，镜下血管壁为均匀一致红染的无结构样物质，管腔狭窄甚至闭塞。", "diff": "易混：结核肉芽肿（背景是空网肺泡，且有多核朗格汉斯巨细胞，不是均匀粉红小动脉壁）。", "img": "images/q04.jpg", "orig_file": "1797236168805.jpg", "organ": "脾", "accept": ["玻璃样变", "玻变", "脾小动脉玻璃样变", "脾中央动脉玻变", "细动脉玻璃样变"], "blind": "blind/q04.jpg"}, {"id": "T05", "kind": "slide", "section": "总论", "from_bank": true, "name": "脾小动脉玻璃样变（图2 · 玫瑰红甜甜圈）", "cue": "黑紫密集淋巴细胞正中央一个【厚壁玫瑰红均质甜甜圈】，管腔狭小", "features": "高倍 H&E 切片：背景为极其密集的深紫黑色小淋巴细胞，正中央横切面为一枚管壁明显均匀增厚、呈深红/玫瑰红均质玻璃样的环形小动脉，中央残留狭小灰白管腔。", "recognize": "深紫黑淋巴细胞海洋正中一个厚壁红染均质圆环（甜甜圈），秒定脾小动脉玻璃样变。", "official": "脾小动脉管壁增厚、变硬，呈均质红染无结构样物质，管腔狭窄甚至闭塞（高血压/糖尿病常见）。", "diff": "与 T04 为同一病变的两个不同视野，均以“淋巴细胞背景 + 厚壁均质红染小动脉”秒认。", "img": "images/q05.jpg", "orig_file": "1797236168814.jpg", "organ": "脾", "accept": ["玻璃样变", "玻变", "脾小动脉玻璃样变", "脾中央动脉玻变", "细动脉玻璃样变"], "blind": "blind/q05.jpg"}, {"id": "T06", "kind": "slide", "section": "总论", "from_bank": true, "name": "支气管黏膜鳞状上皮化生", "cue": "同一段上皮【左半边带纤毛柱状栅栏，右半边突然变成多层叠瓦鳞状上皮】，上A模式图+下B切片", "features": "经典上下对照图：A 为蓝绿色细胞模式图（左高柱状纤毛上皮过渡至右复层扁平上皮）；B 为紫红 H&E 切片，左半假复层纤毛柱状上皮，右半移行为多层复层鳞状上皮，固有层见炎细胞浸润。", "recognize": "看到“上模式图 A + 下实拍切片 B”且左右上皮截然变身（柱状→复层鳞状），秒选支气管黏膜鳞状上皮化生。", "official": "a) 细、小支气管管腔扩张；b) 部分支气管黏膜上皮由假复层纤毛柱状上皮移行变为复层鳞状上皮细胞；c) 黏膜固有层内淋巴细胞、浆细胞浸润。", "diff": "注意化生是良性适应性改变，细胞无异型性、不突破基底膜，区别于鳞状细胞癌。", "img": "images/q06.jpg", "orig_file": "1797236168798.jpg", "organ": "支气管", "accept": ["化生", "鳞状上皮化生", "鳞化", "支气管化生", "支气管黏膜鳞状上皮化生"], "blind": "blind/q06.jpg"}, {"id": "T07", "kind": "both", "section": "总论", "from_bank": true, "name": "肾贫血性梗死 / 肾凝固性坏死（大体+镜下）", "cue": "左：黑底纵肾皮质土黄梗死区（下垂输尿管）；右：淡粉【幽灵肾小球(G)】轮廓在但核全消失", "features": "左侧黑底纵向肾标本，皮质大部呈灰白/土黄色贫血性坏死；右下为 H&E 镜下图，中央见 1 个轮廓尚存但细胞核完全消失、一片淡粉红的坏死肾小球（标 G），周围肾小管亦核溶解仅剩粉红轮廓。", "recognize": "镜下最核心特征是“肾小球和肾小管轮廓还在，但蓝紫细胞核全没了、变成淡粉幽灵”（凝固性坏死金标准）。", "official": "切面坏死区灰白楔形（尖向肾门底向被膜），周边充血出血带；镜下呈凝固性坏死——核消失、肾小球与肾小管结构轮廓尚存。", "diff": "易混：心肌梗死（同样核消失轮廓存，但心肌是长条分支纤维，本片能认出圆球状肾小球和圆形肾小管）。", "img": "images/q07.jpg", "orig_file": "1797236168754.jpg", "organ": "肾", "accept": ["肾贫血性梗死", "贫血性梗死", "肾梗死", "凝固性坏死", "肾凝固性坏死", "贫血性坏死"], "blind": "blind/q07.jpg"}, {"id": "T08", "kind": "gross", "section": "总论", "from_bank": true, "name": "肾贫血性梗死（经典楔形大体）", "cue": "黑底棕褐肾切面左上角一块边界极其锐利的【土黄色倒三角形/楔形斑块】，尖向肾门底向被膜", "features": "黑底水平放置肾脏切面，左上方皮质区可见 1 个极其典型的土黄色/灰白色楔形（三角形）梗死灶，底朝被膜、尖向肾门，边缘伴暗红充血出血带。", "recognize": "肾切面上最标志的“土黄倒三角”，边缘带暗红充血边，秒定肾贫血性梗死。", "official": "肾切面见灰白色或黄白色楔形或不规则形梗死灶，尖端朝向肾门，基底朝向肾被膜，周围有暗红色充血出血带。", "diff": "易混：慢性肾盂肾炎瘢痕肾（表面是多个大小不等凹陷瘢痕变形，不是新鲜土黄楔形灶）。", "img": "images/q08.jpg", "orig_file": "1797236168763.jpg", "organ": "肾", "accept": ["肾贫血性梗死", "贫血性梗死", "肾梗死", "凝固性坏死", "肾凝固性坏死"], "blind": "blind/q08.jpg"}, {"id": "T09", "kind": "gross", "section": "总论", "from_bank": true, "name": "足坏疽 · 干性坏疽（图1 · 黑底五趾）", "cue": "纯黑背景上正面展示截断前足，【五个脚趾干瘪发黑炭化皱缩】+ 正下方白色厘米标尺", "features": "纯黑背景正面展示截断前足及五趾，趾端呈黑褐色干枯皱缩炭化样改变，底部断端见黄色脂肪与骨截面，下方配白色标尺。", "recognize": "黑底五个黑炭化干瘪脚趾 + 白色标尺，一眼秒定足坏疽（干性坏疽）。", "official": "病变足皮肤呈黑褐色，干燥、皱缩，失去正常光泽，与健康组织分界较清。", "diff": "干性坏疽（动脉阻、静脉通、干燥分界清） vs 湿性坏疽（动静脉均阻、肿胀湿润分界不清）。", "img": "images/q09.jpg", "orig_file": "1797236168719.jpg", "organ": "足", "accept": ["足坏疽", "干性坏疽", "坏疽", "糖尿病足"], "blind": "blind/q09.jpg"}, {"id": "T10", "kind": "gross", "section": "总论", "from_bank": true, "name": "足坏疽 · 糖尿病足干性坏疽（图2 · 白底侧面）", "cue": "白布底侧面一整只脚：【前半截漆黑干枯，后半截棕红，交界线如刀切】", "features": "蓝黑 PPT 中央嵌白布底侧面截肢足标本，前足至足中部通体漆黑干枯皱缩，与后方踝/足跟棕红组织之间分界线极其清晰锐利。", "recognize": "记住“白底侧脚，前黑后红界线如刀切”，典型干性坏疽分界清楚的特征。", "official": "病变足皮肤黑褐色、干燥皱缩、失光泽，与健康组织分界较清（Fe²⁺ + H₂S → 硫化铁黑褐色）。", "diff": "与 T09 同为足干性坏疽。", "img": "images/q10.jpg", "orig_file": "1797236168729.jpg", "organ": "足", "accept": ["足坏疽", "干性坏疽", "坏疽", "糖尿病足"], "blind": "blind/q10.jpg"}, {"id": "T11", "kind": "both", "section": "总论", "from_bank": true, "name": "慢性肝淤血 · 槟榔肝（大体+镜下）", "cue": "左上：拱形肝切面【红褐色与灰黄色相间麻点花纹】似槟榔；右下：血窦撑满红细胞、肝索挤成细条", "features": "左上拱形肝切面密布红褐与灰黄相间斑驳条纹（槟榔切面样）；右下 H&E 高倍镜下见肝血窦极度扩张充满红细胞，紫红肝细胞索受压变窄萎缩。", "recognize": "大体看“红黄相间麻点/条纹（红=中央淤血，黄=周边脂肪变）”，区别于纯黄的脂肪肝。", "official": "切面见均匀弥漫分布的紫红色小点（肝小叶中央区），周围呈灰黄色（小叶边缘区），部分融合呈红黄相间条索状，极似槟榔切面；肝静脉扩张。", "diff": "易混：脂肪肝（均匀黄色无紫红小点）；肝硬化（表面颗粒结节、镜下假小叶）。", "img": "images/q11.jpg", "orig_file": "1797236168771.jpg", "organ": "肝", "accept": ["槟榔肝", "肝淤血", "慢性肝淤血"], "blind": "blind/q11.jpg"}, {"id": "T12", "kind": "gross", "section": "总论", "from_bank": true, "name": "肠出血性坏死 / 湿性坏疽（图1 · 术中大肠袢）", "cue": "油亮高度肿胀的【暗紫黑红色盘曲小肠袢】 + 鲜黄肠系膜脂肪 + 顶部银色止血钳", "features": "新鲜术中大体照：中上部大片盘曲肿胀、湿润油亮的暗紫褐色/黑红色坏死小肠袢，上方正中一把银色止血钳，下方对比淡粉红正常肠段与鲜黄肠系膜脂肪。", "recognize": "油亮发黑肿胀的盘曲肠管 + 银色止血钳 + 黄脂肪，秒定肠出血性坏死（湿性坏疽）。", "official": "a) 肠管失光泽呈暗红色，管径增粗壁变薄，浆膜少许渗出物；b) 与健康肠段无明显分界；c) 肠系膜血管扩张充血、部分灰黑色。", "diff": "出血性梗死三条件：严重淤血 + 组织疏松 + 丰富吻合支/双重血供。", "img": "images/q12.jpg", "orig_file": "1797236168736.jpg", "organ": "小肠（肠）", "accept": ["肠出血性坏死", "肠出血性梗死", "出血性梗死", "出血性坏死", "湿性坏疽"], "blind": "blind/q12.jpg"}, {"id": "T13", "kind": "gross", "section": "总论", "from_bank": true, "name": "肠出血性坏死 / 湿性坏疽（图2 · 三图拼版）", "cue": "三张发黑发紫、肿胀反光的盘曲小肠袢拼图（含离体漆黑盘曲肠团）", "features": "蓝黑 PPT 拼排 3 张小肠出血性坏死图：左上同 T12 止血钳图，右上高度肿胀反光黑紫盘曲肠袢特写，中下浅蓝底离体漆黑坏死肠团。", "recognize": "只要看到“肿胀油亮、黑紫暗红的盘曲肠管”，无论单图还是三拼都是肠出血性坏死。", "official": "肠管暗红失光泽、管径增粗壁变薄、与健康肠段无明显分界、肠系膜血管扩张淤血。", "diff": "与 T12 为同一病变多角度展示。", "img": "images/q13.jpg", "orig_file": "1797236168746.jpg", "organ": "小肠（肠）", "accept": ["肠出血性坏死", "肠出血性梗死", "出血性梗死", "出血性坏死", "湿性坏疽"], "blind": "blind/q13.jpg"}, {"id": "T14", "kind": "both", "section": "总论", "from_bank": true, "name": "混合血栓（图1 · 大体黑箭头+红粉珊瑚镜下）", "cue": "镜下左淡紫血管壁、右大红血栓，鲜红血海里漂着【淡粉色珊瑚礁/波浪条带（血小板小梁）】", "features": "左上为红褐剖开血管/心腔大体（黑箭头指暗红栓子）；右下 H&E 切片左为淡紫血管壁，右为鲜红红细胞区穿插多条淡粉均质珊瑚状血小板小梁，呈红白/红粉相间层状。", "recognize": "看到“大红海洋里漂着淡粉色珊瑚礁条带（边缘镶蓝点中性粒）”并贴着血管壁，秒定混合血栓。", "official": "a) 红色区域与淡红色小梁状结构相间呈分层状；b) 淡红色小梁为血小板，边缘有中性粒细胞附着；c) 梁间红染纤维素网罗红细胞及少量白细胞。", "diff": "白色血栓（纯血小板）、红色血栓（纯红细胞纤维素）、混合血栓（红白分层珊瑚小梁）。", "img": "images/q14.jpg", "orig_file": "1797236168690.jpg", "organ": "血管 / 心腔", "accept": ["混合血栓"], "blind": "blind/q14.jpg"}, {"id": "T15", "kind": "both", "section": "总论", "from_bank": true, "name": "混合血栓（图2 · 左上暗红管腔+右下层状切片）", "cue": "蓝黑底两图：左上暗红血管腔大体 + 右下镜下【粉白波浪珊瑚条纹与深红血细胞层层交替】", "features": "左上切开暗红褐色血管腔大体；右下 H&E 镜下最左侧淡粉紫血管壁，右侧管腔内粉红均质珊瑚/波浪状血小板小梁与深红红细胞交替层状排列。", "recognize": "同 T14，抓住镜下“紧贴血管壁 + 粉白珊瑚小梁与深红区层状交替”。", "official": "红色区域与淡红色血小板小梁相间呈分层状，小梁边缘中性粒细胞附着，梁间纤维素网罗红细胞。", "diff": "见于静脉延续性血栓体部。", "img": "images/q15.jpg", "orig_file": "1797236168710.jpg", "organ": "血管 / 心腔", "accept": ["混合血栓"], "blind": "blind/q15.jpg"}, {"id": "T16", "kind": "slide", "section": "总论", "from_bank": true, "name": "结核肉芽肿 · 朗格汉斯巨细胞（图1 · 双圆结节）", "cue": "左侧蕾丝网状白肺泡 + 中右两个淡粉圆球“毛线球”，圆心正中坐着【深紫马蹄形多核巨细胞】", "features": "中倍 H&E 切片：左侧蕾丝网状空白正常肺泡腔，中右侧两个紧邻的圆形边界清楚淡紫粉上皮样细胞结节，正中结节圆心赫然坐着 1 个深紫马蹄形/花环状核的朗格汉斯多核巨细胞。", "recognize": "“左肺泡白网 + 右淡粉圆球 + 圆心马蹄铁多核巨细胞”= 结核肉芽肿！", "official": "肺组织散在结核结节：中央干酪样坏死，一个或多个朗格汉斯巨细胞（多核沿边缘呈花环/马蹄形），周围环形/放射状类上皮细胞（冬瓜/黄瓜核），外层成纤维细胞及淋巴细胞。", "diff": "易混：肉芽组织（无干酪坏死、无朗格汉斯巨细胞，而是大量垂直新生毛细血管）。", "img": "images/q16.jpg", "orig_file": "1797236168681.jpg", "organ": "肺", "accept": ["结核", "结核肉芽肿", "结核结节", "朗格汉斯", "郎罕"], "blind": "blind/q16.jpg"}, {"id": "T17", "kind": "slide", "section": "总论", "from_bank": true, "name": "结核肉芽肿 · 朗格汉斯巨细胞（图2 · 无标题纯切片）", "cue": "“左肺泡空网、右圆球靶心”——右侧同心圆大结节正中嵌着【马蹄形/环形核朗格汉斯巨细胞】", "features": "低中倍紫白色调 H&E 切片（无标题原图）：左侧网状空白正常肺泡腔，右侧中央 1 个边界清楚的圆形同心圆状肉芽肿结节，正中清晰可见马蹄形/环形核朗格汉斯巨细胞。", "recognize": "无文字纯切片高频真题！一看“半边肺泡空网 + 半边圆结节靶心马蹄多核巨细胞”，直接锁定结核肉芽肿。", "official": "中央干酪样坏死 + 朗格汉斯巨细胞（花环/马蹄形多核）+ 放射状类上皮细胞 + 外周淋巴细胞与成纤维细胞。", "diff": "与 T16 为同类典型视野，注意背熟朗格汉斯巨细胞和类上皮细胞的形态描述。", "img": "images/q17.jpg", "orig_file": "1797236168699.jpg", "organ": "肺", "accept": ["结核", "结核肉芽肿", "结核结节", "朗格汉斯", "郎罕"], "blind": "blind/q17.jpg"}, {"id": "T18", "kind": "gross", "section": "总论", "from_bank": true, "name": "食管癌（大体四型 · 2×2 四宫格）", "cue": "四格纵剖食管：左上【挖坑溃疡型】、右上【长蘑菇蕈伞型】、左下【厚壁烂肉髓质型】、右下【勒细沙漏缩窄型】", "features": "2×2 四宫格食管癌大体：左上浅蓝底椭圆形隆起伴中央凹陷（溃疡型）；右上深蓝底左侧突出蘑菇状肿块（蕈伞型）；左下灰白底管壁增厚伴中央黑褐坏死（髓质型）；右下深蓝底中段环形勒紧呈沙漏状（缩窄型）。", "recognize": "记住四字口诀“坑（溃疡）、菇（蕈伞）、厚（髓质）、腰（缩窄）”，纵剖食管四宫格即食管癌。", "official": "a) 髓质型：壁均匀增厚、切面灰白质软似脑髓；b) 蕈伞型：卵圆扁平如蘑菇突入腔；c) 溃疡型：外形不整边缘隆起底凹凸深达肌层；d) 缩窄型：累及全周形成环形狭窄。", "diff": "区分直肠癌三大分型（隆起型、溃疡型、浸润型）；食管癌是四大分型。", "img": "images/q18.jpg", "orig_file": "1797236168665.jpg", "organ": "食管", "accept": ["食管癌", "食管鳞癌", "食管鳞状细胞癌"], "blind": "blind/q18.jpg"}, {"id": "T19", "kind": "both", "section": "总论", "from_bank": true, "name": "溃疡型食管鳞癌（大体+镜下）", "cue": "左：纵条纹食管壁中央挖出【发黑纵行深坑】；右：紫蓝间质里成条成巢乱钻的异型鳞癌细胞", "features": "左图纵剖红褐色食管大体，纵行黏膜皱襞中段见深在暗黑色纵行凹陷溃疡；右图高倍紫蓝 H&E 切片，纤维间质中见条索/巢状浸润的异型鳞癌细胞，核大深染多形。", "recognize": "纵条纹食管中间一个黑深坑（左）+ 紫蓝浸润鳞癌巢（右）= 溃疡型食管鳞癌。", "official": "大体：溃疡外形不整、边缘隆起、底凹凸不平深达肌层；镜下：大小不一癌巢，异型性明显，分化好者见角化珠和细胞间桥。", "diff": "对比胃溃疡（边缘整齐如刀切、底干净、皱襞放射状）。", "img": "images/q19.jpg", "orig_file": "1797236168644.jpg", "organ": "食管", "accept": ["食管癌", "食管鳞癌", "溃疡型食管", "鳞状细胞癌"], "blind": "blind/q19.jpg"}, {"id": "T20", "kind": "slide", "section": "总论", "from_bank": true, "name": "食管鳞状细胞癌（C位双涡旋角化珠）", "cue": "视野正中央一个超大、极鲜艳的【粉红/桃红色同心圆洋葱皮（角化珠/癌珠）】", "features": "单张高倍 H&E 切片：视野 C 位一个大型紫蓝鳞癌巢内含极其醒目的粉红色“双叶/心形”同心圆层状角化珠（癌珠），外周包绕多边形棘细胞，间质见大量蓝黑淋巴细胞。", "recognize": "全题库最好认的一张切片！看到 C 位超大鲜红“洋葱皮同心圆”，一秒锁定高分化食管鳞状细胞癌。", "official": "边界清楚的癌巢 + 纤维间质淋巴细胞浸润；癌巢外周似基底细胞，中间棘层细胞（可见细胞间桥），中央角化形成圆形/椭圆形角化珠（内可见紫蓝钙盐沉积）。", "diff": "鳞癌看【实性癌巢+角化珠+细胞间桥】；腺癌看【恶性腺管+多层+无杯状细胞】。", "img": "images/q20.jpg", "orig_file": "1797236168656.jpg", "organ": "食管", "accept": ["食管鳞癌", "食管鳞状细胞癌", "鳞状细胞癌", "鳞癌", "食管癌"], "blind": "blind/q20.jpg"}, {"id": "T21", "kind": "both", "section": "总论", "from_bank": true, "name": "肠腺瘤（带蒂桑葚大体 + 蘑菇状纵切切片）", "cue": "左(a)：肠褶上长出【带细长蒂的桑葚/蘑菇息肉】；右(b)：低倍纵切像一棵【长蒂(S)+紫红密腺树冠(A)的大蘑菇】", "features": "经典双图拼版（本张为清晰正拍版，同 1797236168606.jpg）：左图 a 为黄褐肠黏膜带蒂分叶状息肉（A 瘤体、S 蒂）；右图 b 为低倍 H&E 纵切面，粉白纤维血管蒂 S 覆正常黏膜，上方伞盖 A 为密集增生腺管。", "recognize": "记住“左桑葚带蒂 + 右蘑菇大树（A/S标注）”，界限清楚、不浸润肌层 = 肠腺瘤。", "official": "大体注意蒂或基底部界限是否清楚；镜下增生腺体大小不一，但上皮基本单层、核位于基底部、多杯状细胞、核/浆比正常、核分裂像少。", "diff": "对比 T22/T23 肠腺癌（宽基浸润肌层、多层极性消失、无杯状细胞）。", "img": "images/q21.jpg", "orig_file": "1797236168635.jpg", "organ": "肠（结肠/大肠）", "accept": ["肠腺瘤", "腺瘤", "结肠腺瘤", "大肠腺瘤"], "blind": "blind/q21.jpg"}, {"id": "T22", "kind": "both", "section": "总论", "from_bank": true, "name": "肠腺癌 / 直肠癌（菜花大体 + 浸润切片）", "cue": "左上：肠壁上【红褐色菜花肿块】；右下：镜下右半整齐栅栏正常黏膜、左半鼓包乱浸润 + 右下高倍小嵌图", "features": "左上灰褐剖开肠管大体，黏膜面隆起红褐色菜花/蕈伞状肿块伴出血坏死；右下低倍 H&E 切片右侧保留正常竖条肠黏膜，左侧隆起并向下浸润呈杂乱癌组织，右下角嵌高倍异型腺管图。", "recognize": "看到“肠壁红褐菜花 + 低倍一侧正常黏膜突变浸润癌 + 右下高倍小方框”，即肠腺癌。", "official": "大体分隆起型、溃疡型（火山口状、围堤隆起）、浸润型（环状狭窄）；镜下恶性腺管浸润黏膜下层和肌层，多层、极性消失、核大深染、核分裂多、无杯状细胞。", "diff": "对比肠腺瘤：这里没有细长良性蒂，而是直接向下破坏浸润深层。", "img": "images/q22.jpg", "orig_file": "1797236168615.jpg", "organ": "肠（结肠/直肠）", "accept": ["肠腺癌", "直肠腺癌", "直肠癌", "结肠癌", "大肠癌", "腺癌"], "blind": "blind/q22.jpg"}, {"id": "T23", "kind": "slide", "section": "总论", "from_bank": true, "name": "直肠腺癌（高倍异型腺管全幅切片）", "cue": "满屏【大小悬殊、歪瓜裂枣、深紫厚壁恶性腺管】（核乱堆叠、无杯状细胞），左右边缘带特大空泡腺腔", "features": "单张全幅紫红 H&E 切片（中倍）：大小不一、形态极不规则的癌性腺管浸润于纤维间质，腺上皮复层排列、核大深染极性紊乱（背靠背/共壁），左右两缘各见巨大囊状扩张腺腔。", "recognize": "紫红全幅“歪瓜裂枣深紫腺管 + 无清爽杯状细胞 + 左右缘巨囊腔”= 直肠腺癌。", "official": "(1) 腺管状癌巢深染不规则、浸润黏膜下层及肌层；(2) 多层异型性明显；(3) 极性消失；(4) 核大深染核/浆比增大；(5) 病理性核分裂；(6) 无杯状细胞。", "diff": "与肠腺瘤 6 条特征逐项相反，务必成对背诵！", "img": "images/q23.jpg", "orig_file": "1797236168595.jpg", "organ": "肠（直肠）", "accept": ["直肠腺癌", "肠腺癌", "腺癌", "直肠癌"], "blind": "blind/q23.jpg"}, {"id": "T24", "kind": "gross", "section": "总论", "from_bank": true, "name": "家族性腺瘤性息肉病（FAP · 老师题库拓展图）", "cue": "整段结肠黏膜密密麻麻铺满上百颗【红褐色鹅卵石/玉米粒样息肉】，毫无平坦正常黏膜", "features": "左右两段剖开结肠大体：左绿底多发散在暗褐隆起息肉；右黑底整段肠腔铺满数百枚大小不一的红褐色息肉，呈“鹅卵石/地毯样”外观。", "recognize": "老师题库里唯一一张“密恐级满屏小肉球肠管”，秒认家族性腺瘤性息肉病（FAP，癌变率极高）。", "official": "常染色体显性遗传（APC 基因突变），大肠黏膜出现数百至数千枚腺瘤性息肉，几乎 100% 最终恶变为大肠癌。", "diff": "区别于单发肠腺瘤（仅孤立 1 个带蒂息肉）。", "img": "images/q24.jpg", "orig_file": "1797236168625.jpg", "organ": "结肠（大肠）", "accept": ["fap", "家族性腺瘤", "息肉病", "腺瘤性息肉"], "blind": "blind/q24.jpg"}, {"id": "T25", "kind": "gross", "section": "分论", "from_bank": true, "name": "心肌梗死（心脏横切面大体）", "cue": "蓝底+黑底两张【横切心脏面包圈】，厚壁左心室壁出现大片【灰白色/灰黄色地图状失血梗死/瘢痕区】", "features": "双图拼版（本张为清晰无手版，同 1797236168567.jpg）：左上蓝底双室横切面，左心室游离壁大片灰黄/灰白透壁梗死灶；右下黑底深褐左心室横切面，前壁见条带状灰白瘢痕/梗死区。", "recognize": "看到“两张横切心脏圆环，厚壁左心室发白泛黄一片”，秒定心肌梗死。", "official": "镜下（切片必背）：a) 浅红梗死区心肌细胞核消失、心肌横纹消失，但心肌组织轮廓尚存；b) 周边可见出血，肌纤维间有中性粒细胞浸润。", "diff": "左冠状动脉前降支供血区（左室前壁、心尖、室间隔前 2/3）最好发。", "img": "images/q25.jpg", "orig_file": "1797236168587.jpg", "organ": "心脏", "accept": ["心肌梗死", "心梗", "心贫血性梗死"], "blind": "blind/q25.jpg"}, {"id": "T26", "kind": "slide", "section": "分论", "from_bank": true, "name": "大叶性肺炎（双图镜下 · 满屏纤维素网）", "cue": "左：肺泡壁完整但所有腔内均匀【下黑雨（中性粒）】；右：高倍满屏【蜘蛛网（细丝状纤维素）】", "features": "黑线分隔左右两张 H&E 切片：左中倍肺泡壁菲薄完整，全部肺泡腔弥漫均匀塞满密集紫黑中性粒细胞；右高倍满视野交织成网的紫粉纤维素丝，网眼中散在中性粒与巨噬细胞。", "recognize": "“肺泡壁完整 + 全屏均匀填满 + 高倍满屏纤维素蜘蛛网（无破坏性细支气管中心）”= 大叶性肺炎（灰色肝样变期）。", "official": "a) 肺泡壁结构可辨、肺泡间隔未破坏；b) 肺泡腔基本成分为大量细丝状纤维素 + 大量红细胞（红肝期）或中性粒细胞（灰肝期）；c) 肺泡壁毛细血管扩张充血。", "diff": "对比小叶性肺炎（T27）：小叶性中央有破坏的细支气管、灶状分布、纤维素少。", "img": "images/q26.jpg", "orig_file": "1797236168576.jpg", "organ": "肺", "accept": ["大叶性肺炎", "大叶肺炎"], "blind": "blind/q26.jpg"}, {"id": "T27", "kind": "both", "section": "分论", "from_bank": true, "name": "小叶性肺炎（大体斑片 + 细支气管中心镜下）", "cue": "左：黑底褐色肺切面散在灰黄小斑片；右：镜下正中【一根塞满深紫脓细胞的扭曲细支气管】", "features": "左黑底褐色肺切面散在灰黄/黄褐斑片实变灶；右中低倍 H&E 切片正中见一根管腔扩张、黏膜破坏且塞满紫蓝中性粒细胞的细支气管，周围肺泡散在充盈炎细胞，左上角见红染充血血管。", "recognize": "镜下死盯正中间那根“塞满紫脓的细支气管” + 灶状分布（不如大叶性均匀）= 小叶性肺炎。", "official": "a) 病变以细支气管为核心，低倍见多个病灶；b) 细支气管及周围肺泡充满大量中性粒细胞、红细胞及脱落上皮，纤维素较少；c) 周围伴代偿性肺过度充气或肺不张。", "diff": "易混：大叶性肺炎（无细支气管中心，肺泡壁完整，大量纤维素网）。", "img": "images/q27.jpg", "orig_file": "1797236168557.jpg", "organ": "肺", "accept": ["小叶性肺炎", "小叶肺炎", "支气管肺炎"], "blind": "blind/q27.jpg"}, {"id": "T28", "kind": "both", "section": "分论", "from_bank": true, "name": "肺癌 · 中央型肺鳞癌（肺门大体 + 角化珠镜下）", "cue": "右：墨绿底【纵剖气管软骨环旁紧贴一个鸡蛋大灰白实性球】；左下：癌巢带洋葱皮角化珠", "features": "右墨绿底肺门大体，纵行剖开的褐色气管/主支气管（软骨环横纹清晰）旁紧贴鸡蛋大灰白实性球形肿块（中央带炭末黑点）；左下 H&E 鳞癌巢左端见同心圆角化珠。", "recognize": "看到“墨绿底气管软骨环 + 肺门灰白大圆球 + 左下角化珠”，秒定中央型肺癌（鳞癌）。", "official": "a) 观察与肺门和大支气管关系；b) 分中央型、周围型、弥漫型；c) 观察大小、形状、颜色、质地、边界；d) 检查支气管和肺门淋巴结是否肿大转移。", "diff": "中央型多为鳞癌/小细胞癌；周围型多为腺癌。", "img": "images/q28.jpg", "orig_file": "1797236168547.jpg", "organ": "肺", "accept": ["肺癌", "中央型肺癌", "肺鳞癌", "鳞状细胞癌"], "blind": "blind/q28.jpg"}, {"id": "T29", "kind": "gross", "section": "分论", "from_bank": true, "name": "胃溃疡（良性 · 放射状皱襞大体）", "cue": "右图绿底灰褐胃黏膜中央深坑【插着一根细红签】，周围粗大皱襞呈【车轮/菊花状向心放射】", "features": "蓝黑底并排两张胃黏膜大体：左为鲜红新鲜标本，中央凹陷溃疡周围皱襞放射状集中；右为绿底灰褐固定标本，中央深溃疡插细红签，周围皱襞呈典型车轮状向心聚拢。", "recognize": "绿底灰褐胃黏膜 + 中央深坑插红签 + 车轮放射状皱襞 = 良性胃溃疡！", "official": "胃小弯近幽门处圆/椭圆形溃疡，直径 <2cm，边缘整齐状如刀切，较深，底部平坦干净，周围黏膜皱襞自溃疡向四周呈放射状排列。", "diff": "对比恶性溃疡：>2cm、火山口状、边缘围堤隆起、底凹凸不平、皱襞中断。", "img": "images/q29.jpg", "orig_file": "1797236168537.jpg", "organ": "胃", "accept": ["胃溃疡", "消化性溃疡", "胃消化性溃疡"], "blind": "blind/q29.jpg"}, {"id": "T30", "kind": "slide", "section": "分论", "from_bank": true, "name": "胃消化性溃疡（低倍全景深坑 · 四层结构）", "cue": "低倍全景一个从黏膜一路挖穿到肌层的巨大【V字形深谷/大坑】，两侧悬着深紫黏膜断崖", "features": "极低倍全景 H&E 切片（无标题原图）：顶部中央宽大深陷的 V/U 形溃疡大坑，两侧肩部为深紫黑正常胃黏膜，坑底深达肌层，自上而下依次见渗出、坏死、肉芽组织及断裂肌层/瘢痕。", "recognize": "无文字纯切片必考真题！一眼看到正上方“大 V 字深坑 + 两岸深紫黏膜悬崖”，秒选胃消化性溃疡，答题务必默写【四层结构】！", "official": "胃消化性溃疡四层结构（由内向外）：① 炎性渗出层 → ② 坏死组织层 → ③ 肉芽组织层 → ④ 陈旧瘢痕组织层。", "diff": "看到深坑别只写“溃疡”，一定要把【炎症/渗出、坏死、肉芽组织、瘢痕】四层写全！", "img": "images/q30.jpg", "orig_file": "1797236168529.jpg", "organ": "胃", "accept": ["胃溃疡", "消化性溃疡", "胃消化性溃疡"], "blind": "blind/q30.jpg"}, {"id": "T31", "kind": "gross", "section": "分论", "from_bank": true, "name": "慢性结石性胆囊炎（图1 · 双图满袋多面石子）", "cue": "切开的囊袋里塞满一堆【黄绿色或棕褐色多面体小石子】，囊壁灰白增厚", "features": "左右双图（同 1797236168520.jpg）：左蓝底纵剖袋状胆囊塞满数十颗黄绿多面小石子；右绿底厚壁胆囊含十余颗棕褐光滑多面结石，囊壁灰白增厚。", "recognize": "敞开的口袋里满满当当一堆多面体小石头，全题库独一份，秒定慢性结石性胆囊炎。", "official": "a) 胆囊壁增厚、变硬、浆膜粗糙；b) 胆囊腔变小、黏膜萎缩；c) 腔内见胆固醇性结石或色素石。", "diff": "注意写出“胆囊壁增厚变硬 + 腔小黏膜萎缩 + 胆固醇石/色素石”三条。", "img": "images/q31.jpg", "orig_file": "1797236168500.jpg", "organ": "胆囊", "accept": ["慢性结石性胆囊炎", "结石性胆囊炎", "胆囊结石", "慢性胆囊炎", "胆结石"], "blind": "blind/q31.jpg"}, {"id": "T32", "kind": "gross", "section": "分论", "from_bank": true, "name": "慢性结石性胆囊炎（图2 · 蓝底黑箭头厚壁）", "cue": "蓝底敞开的红褐大口袋躺着一窝【黑褐色鹅卵石】，顶部【黑箭头】直指增厚的灰白胆囊壁", "features": "蓝底单张横置剖开膨大红褐胆囊，顶部黑色箭头指向明显灰白增厚的囊壁，黏膜灰白粗糙，腔内散在多颗深棕/黑褐色类圆形结石。", "recognize": "黑箭头指厚壁 + 腔内一窝黑褐色圆石子 = 慢性结石性胆囊炎。", "official": "胆囊壁增厚变硬、浆膜粗糙、黏膜萎缩、腔内见胆固醇结石或色素结石。", "diff": "与 T31 同为慢性结石性胆囊炎。", "img": "images/q32.jpg", "orig_file": "1797236168509.jpg", "organ": "胆囊", "accept": ["慢性结石性胆囊炎", "结石性胆囊炎", "胆囊结石", "慢性胆囊炎", "胆结石"], "blind": "blind/q32.jpg"}, {"id": "T33", "kind": "gross", "section": "分论", "from_bank": true, "name": "急性化脓性阑尾炎（大体 · 紫黑肥香蕉）", "cue": "浅青白底一条肿成【紫黑色肥香蕉/胖蚯蚓】的阑尾，凹侧挂着一坨橙黄脂肪系膜，右下角粗字 cm", "features": "浅青白底显著肿胀增粗、弯曲呈香蕉状的阑尾，远端灰紫/暗褐发黑，浆膜无光泽、覆灰白脓苔及扩张血管，凹侧附橙黄色阑尾系膜脂肪。", "recognize": "“肿胀紫黑肥蚯蚓 + 橙黄系膜脂肪 + 灰白脓苔”，秒定急性化脓性阑尾炎。", "official": "阑尾显著肿胀，浆膜面高度充血，表面覆以化脓性渗出物。", "diff": "区别于肠出血性坏死（后者是大段盘曲小肠袢，本图是孤立一条小香蕉状阑尾）。", "img": "images/q33.jpg", "orig_file": "1797236168490.jpg", "organ": "阑尾", "accept": ["急性化脓性阑尾炎", "化脓性阑尾炎", "阑尾炎", "蜂窝织炎性阑尾炎"], "blind": "blind/q33.jpg"}, {"id": "T34", "kind": "slide", "section": "分论", "from_bank": true, "name": "急性化脓性阑尾炎（镜下 · 满屏紫蓝中性粒）", "cue": "有含杯状细胞的肠黏膜但破溃缺损，整片视野被密密麻麻【紫蓝点点（中性粒细胞）】淹没", "features": "中低倍紫蓝色调 H&E 切片（无标题原图）：左上及底部残存肠型黏膜上皮与杯状细胞腺体，黏膜明显缺损溃疡，右侧及管腔内铺满极其密集的深蓝紫点状中性粒细胞浸润与脓性渗出。", "recognize": "无文字纯切片高频真题！看到“残存肠杯状细胞黏膜 + 黏膜破溃 + 漫山遍野深紫蓝中性粒海洋”，秒选急性化脓性阑尾炎。", "official": "阑尾横切面全层（黏膜、黏膜下、肌层、浆膜）充血疏松、弥漫大量中性粒细胞浸润；腔内纤维蛋白性脓性渗出，黏膜上皮坏死脱落，黏膜下水肿，浆膜附脓细胞。", "diff": "区别于肠腺癌（腺癌是异型大核深染腺管，本片是满屏小点状中性粒细胞化脓浸润）。", "img": "images/q34.jpg", "orig_file": "1797236168468.jpg", "organ": "阑尾", "accept": ["急性化脓性阑尾炎", "化脓性阑尾炎", "阑尾炎", "蜂窝织炎性阑尾炎"], "blind": "blind/q34.jpg"}, {"id": "T35", "kind": "slide", "section": "分论", "from_bank": true, "name": "肝硬化假小叶（图1 · 花生形圆岛）", "cue": "低倍紫蓝切片中，宽阔纤维间隔把肝细胞严密包成【大大小小的圆岛/花生岛】（中央静脉缺如或偏位）", "features": "低倍 H&E 切片整体紫蓝色调：中央偏左一个大花生/肾形、右上一个圆形粉紫肝细胞团块（假小叶），四周被宽阔淡染/蓝染纤维间隔严密包绕，间隔内密布深蓝炎细胞。", "recognize": "看到“宽纤维带把肝组织切成孤立圆岛/花生岛”，一秒锁定肝硬化假小叶！", "official": "a) 正常肝小叶结构破坏，假小叶形成及纤维组织增生；b) 假小叶内肝细胞排列紊乱，中央静脉可有可无或偏位，或有两条以上；c) 假小叶周边纤维间隔宽窄不一。", "diff": "易混：结核肉芽肿（背景是空网肺泡，圆球里有马蹄形多核巨细胞）；假小叶是全肝被纤维间隔切分。", "img": "images/q35.jpg", "orig_file": "1797236168431.jpg", "organ": "肝", "accept": ["肝硬化", "假小叶", "肝硬化假小叶"], "blind": "blind/q35.jpg"}, {"id": "T36", "kind": "both", "section": "分论", "from_bank": true, "name": "肝硬化假小叶（图2 · 颗粒硬肝+假小叶拼图）", "cue": "左上：黑底表面密布均匀细小颗粒的【硬疙瘩肝】；右下：纤维间隔包绕的【花生岛假小叶】", "features": "拼贴页：左上角黑底暗褐色肝脏大体，表面密布均匀细小结节（颗粒状）；右下主体为与 T35 相同的低倍 H&E 假小叶切片。", "recognize": "表面全是均匀小疙瘩的硬肝 + 花生圆岛假小叶同框，秒定肝硬化。", "official": "正常肝小叶破坏、假小叶形成及纤维组织增生；中央静脉缺如、偏位或两条以上；纤维间隔宽窄不一。", "diff": "与 T35 同为肝硬化假小叶。", "img": "images/q36.jpg", "orig_file": "1797236168449.jpg", "organ": "肝", "accept": ["肝硬化", "假小叶", "肝硬化假小叶"], "blind": "blind/q36.jpg"}, {"id": "T37", "kind": "gross", "section": "分论", "from_bank": true, "name": "慢性肾盂肾炎 · 瘢痕肾（图1 · 大坑大包畸形肾）", "cue": "右图绿底鲜红褐肾表面满是【宽大不规则深凹陷大坑（粗大瘢痕畸形）】，左图见连着主动脉的萎缩肾", "features": "左右双图：左灰底见淡黄剖开腹主动脉（带粥样斑块）左侧连着明显萎缩、表面凹凸不平的暗红小肾；右绿底鲜红褐肾表面特写，见宽大不规则深凹陷瘢痕、呈分叶状畸形。", "recognize": "肾表面不是均匀细沙粒，而是像被啃过一样的“大坑大包、分叶凹凸畸形”= 慢性肾盂肾炎（瘢痕肾）。", "official": "单侧或双侧不对称受累，表面出现大而不规则凹陷性瘢痕（多见于上下极），切面病变不均，肾盏和肾盂因瘢痕牵拉变形，肾盂黏膜粗糙。", "diff": "区别于慢性肾小球肾炎（双侧对称细颗粒固缩肾、肾盂不变形）。", "img": "images/q37.jpg", "orig_file": "1797236168398.jpg", "organ": "肾", "accept": ["慢性肾盂肾炎", "瘢痕肾", "肾盂肾炎"], "blind": "blind/q37.jpg"}, {"id": "T38", "kind": "gross", "section": "分论", "from_bank": true, "name": "慢性肾盂肾炎 · 瘢痕肾（图2 · 蓝底暗褐变形小肾）", "cue": "蓝底单张暗褐色萎缩变形小肾，轮廓呈【粗大波浪凹凸】，下极灰白瘢痕+肾盂变形，配 5cm 竖标尺", "features": "蓝底暗褐色肾纵切/外形标本，整体萎缩变形呈粗大波浪凹凸，下极见灰白纤维瘢痕及变形肾盂，皮髓分界不清，右侧配 0–5cm 竖标尺。", "recognize": "蓝底暗褐波浪形小肾 + 下极灰白瘢痕 + 5cm 竖标尺 = 慢性肾盂肾炎。", "official": "表面大而不规则瘢痕、两侧不对称、皮髓界不清、肾盂肾盏变形。", "diff": "与 T37 同为慢性肾盂肾炎。", "img": "images/q38.jpg", "orig_file": "1797236168414.jpg", "organ": "肾", "accept": ["慢性肾盂肾炎", "瘢痕肾", "肾盂肾炎"], "blind": "blind/q38.jpg"}, {"id": "T39", "kind": "gross", "section": "分论", "from_bank": true, "name": "多发性子宫平滑肌瘤（图1 · 剖开子宫满壁肉丸子）", "cue": "蓝底纵剖梨形子宫壁内外长满多个【边界极清、圆滚滚的灰白肉丸子】，顶部两颗巨大融合结节", "features": "蓝底纵剖子宫标本，肌壁间、黏膜下及浆膜下可见多个大小不等、边界清楚的灰白/粉白球形结节，顶部两巨大融合结节，宫腔内突入两颗小圆球。", "recognize": "梨形子宫里里外外塞满圆滚滚、边界一刀切的灰白肉球 = 多发性子宫平滑肌瘤。", "official": "子宫肌壁间、黏膜下或浆膜下见多个大小不等球形结节，境界清楚、质韧，切面灰白见旋涡状或编织状条纹，无包膜，周围肌层受压。", "diff": "切记【无真正包膜】（仅受压肌层形成假包膜），切面呈旋涡/编织状。", "img": "images/q39.jpg", "orig_file": "1797236168366.jpg", "organ": "子宫", "accept": ["子宫平滑肌瘤", "平滑肌瘤", "子宫肌瘤", "多发性子宫平滑肌瘤"], "blind": "blind/q39.jpg"}, {"id": "T40", "kind": "gross", "section": "分论", "from_bank": true, "name": "子宫平滑肌瘤（图2 · 单发巨球+多发双图）", "cue": "左：纵剖子宫底部一个对半切开的【巨大红褐球形肌瘤（像两半大蘑菇）】；右：多发肉丸子宫横置", "features": "左右双图蓝底，下方均有白色标尺：左为纵剖子宫底部巨大单发红褐色球形肌瘤对半剖开；右为 T39 同款多发子宫肌瘤横置图。", "recognize": "完整子宫纵切面 + 边界极其清晰的大圆球/多发圆球结节 = 子宫平滑肌瘤。", "official": "境界清楚、质韧、切面灰白旋涡/编织状、无包膜；可伴黏液变性或红色变性。", "diff": "与 T39 同为子宫平滑肌瘤。", "img": "images/q40.jpg", "orig_file": "1797236168382.jpg", "organ": "子宫", "accept": ["子宫平滑肌瘤", "平滑肌瘤", "子宫肌瘤"], "blind": "blind/q40.jpg"}, {"id": "T41", "kind": "gross", "section": "分论", "from_bank": true, "name": "葡萄胎（成串晶莹灰白水葡萄）", "cue": "右图黑底特写：【成串晶莹剔透、大小不等的灰白半透明水葡萄】；左图红褐出血绒毛配白标尺", "features": "左右双图：左蓝底成堆红褐出血性绒毛组织（密布小水泡，配 1–7cm 标尺）；右黑底特写见成串半透明灰白薄壁水泡，大小不等、蒂相连。", "recognize": "全题库最具画面感！看到右图成串“灰白半透明水葡萄”，零犹豫选葡萄胎。", "official": "a) 分完全性与部分性葡萄胎；b) 绒毛水肿呈半透明水泡，大小不一（直径 0.5–3.0cm），其间由纤维结缔组织相连。", "diff": "镜下三大特征顺便记住：绒毛间质水肿 + 血管消失 + 滋养层细胞增生。", "img": "images/q41.jpg", "orig_file": "1797236168350.jpg", "organ": "子宫腔 / 胎盘绒毛", "accept": ["葡萄胎", "水泡状胎块"], "blind": "blind/q41.jpg"}, {"id": "T42", "kind": "gross", "section": "分论", "from_bank": true, "name": "畸胎瘤（囊腔内装满黑头发+黄油膏）", "cue": "切开的卵巢囊肿像【装着一团黑灰色乱头发 + 黄色皮脂油膏的袋子】，旁边常带小子宫", "features": "左右双图（蓝底与绿底）：左对半剖开卵巢囊性肿物，腔内充满灰黄油脂/皮脂样物和灰黑毛发团；右图左侧带子宫附件、右侧为打开的含黑灰毛发团大囊肿。", "recognize": "看到“囊袋里塞着一团黑头发+黄油膏”，全题库唯一长头发的标本，秒定卵巢畸胎瘤！", "official": "椭圆形表面光滑，切面囊状，内充满淡黄色皮脂及毛发，囊壁一侧见结节状突起（头节），毛发、牙齿自该突起长出。", "diff": "含 2–3 个胚层组织；成熟性畸胎瘤为良性（皮样囊肿）。", "img": "images/q42.jpg", "orig_file": "1797236168329.jpg", "organ": "卵巢", "accept": ["畸胎瘤", "成熟畸胎瘤", "皮样囊肿"], "blind": "blind/q42.jpg"}, {"id": "T43", "kind": "gross", "section": "分论", "from_bank": true, "name": "乳腺癌（图1 · 灰白蟹足硬块浸润橙黄脂肪）", "cue": "鲜艳的【橙黄色乳腺脂肪】里长出一块边界不清的【灰白色放射/蟹足状硬块】，上方带褐色皮肤", "features": "三图拼贴（绿底灰褐乳腺切面 + 蓝底右侧灰白肿块浸润黄脂肪 + 底部蓝底新鲜橙黄脂肪中灰白质硬蟹足状肿块且上方带皮肤）。", "recognize": "“橙黄油花里伸出灰白蟹足硬块 + 上方皮肤”，秒定乳腺癌！", "official": "切面乳腺实质内灰白色肿块，边缘欠规则，呈放射状浸润周围组织，质地中等/硬，部分见灰白细颗粒状坏死灶；晚期乳头内陷、皮肤橘皮样外观或溃破。", "diff": "记住体表两大征象：乳头内陷（牵拉大导管）、橘皮样变（真皮淋巴管癌栓阻塞水肿）。", "img": "images/q43.jpg", "orig_file": "1797236168270.jpg", "organ": "乳腺", "accept": ["乳腺癌", "浸润性导管癌"], "blind": "blind/q43.jpg"}, {"id": "T44", "kind": "gross", "section": "分论", "from_bank": true, "name": "乳腺癌（图2 · 灰白浸润脂肪 + 乳头皮肤溃烂）", "cue": "左：灰白肿块不规则钻进橙黄脂肪；右：体表【乳头周围皮肤溃烂、结节隆起与凹陷】", "features": "左右双图：左蓝底乳腺切面灰白致密肿块不规则浸润橙黄脂肪；右体表照见乳头周围皮肤溃烂、结节状隆起与凹陷。", "recognize": "左图灰白浸润黄脂肪 + 右图体表乳头皮肤溃烂结节，双图同框即乳腺癌。", "official": "晚期可见乳头内陷、橘皮样皮肤或溃破糜烂；切面灰白肿块放射状浸润乳腺脂肪组织。", "diff": "与 T43 同为乳腺癌。", "img": "images/q44.jpg", "orig_file": "1797236168296.jpg", "organ": "乳腺", "accept": ["乳腺癌", "浸润性导管癌"], "blind": "blind/q44.jpg"}, {"id": "B01", "kind": "slide", "section": "总论", "from_bank": false, "name": "肉芽组织（目录必考补充 · 教材原图）", "cue": "浅表大量【垂直于表面平行排列的新生毛细血管】 + 梭形成纤维细胞 + 炎细胞；深部胶原增多", "features": "（本项在 14 页目录总论切片第 5，本次 47 张屏拍未拍到，以第 10 版教材图 2-5 补齐）薄壁新生毛细血管内皮肿大突向管腔，与创面垂直排列，间质疏松含成纤维细胞与炎细胞。", "recognize": "看到“一排排垂直向上的薄壁小血管 + 梭形成纤维细胞”，且没有干酪坏死和多核巨细胞 = 肉芽组织。", "official": "主要由成纤维细胞及新生毛细血管组成；浅表毛细血管与表面垂直、结构疏松、较多炎细胞浸润；深部渐紧密、血管缩小减少、胶原纤维增多。", "diff": "千万别和「结核肉芽肿」混为一谈！", "img": "images/q45.jpg", "orig_file": "S05_肉芽组织_镜下低倍.jpg", "organ": "创面 / 修复组织", "accept": ["肉芽组织"], "blind": "blind/q45.jpg"}, {"id": "B02", "kind": "slide", "section": "总论", "from_bank": false, "name": "脂肪瘤（目录必考补充 · 课程PPT原图）", "cue": "满视野【蜂巢/肥皂泡样大透明空泡】，核被压扁挤到胞膜边缘几乎看不见，间有粉红纤维间隔分叶", "features": "（14 页目录总论切片第 8，以肿瘤二 PPT p16 原图补齐）似成熟脂肪组织，呈不规则分叶状，纤维间隔厚薄不均，瘤细胞大而空泡透亮。", "recognize": "像一片极其清爽的“白色大肥皂泡蜂巢”，核被压到边缘成细线，有纤维包膜分叶 = 脂肪瘤。", "official": "镜下似正常脂肪组织，呈不规则分叶状，有纤维间隔，肿瘤细胞大、胞浆透明空泡状，核被脂滴挤到胞膜边缘以致不明显。", "diff": "对比脂肪肝：脂肪肝在紫红肝细胞索背景里出空泡；脂肪瘤满视野全是密排透明大脂肪细胞。", "img": "images/q46.jpg", "orig_file": "S08_脂肪瘤_镜下.jpg", "organ": "皮下软组织", "accept": ["脂肪瘤"], "blind": "blind/q46.jpg"}, {"id": "B03", "kind": "gross", "section": "总论", "from_bank": false, "name": "Krukenberg 瘤（目录必考补充 · 课程PPT原图）", "cue": "【双侧卵巢对称性实性肿大呈肾形/卵圆形】，表面光滑保持卵巢轮廓（胃印戒细胞癌转移）", "features": "（14 页目录总论大体第 9，以第 13 章 PPT p116 原图补齐）双侧卵巢显著实性增大呈肾形，表面光滑灰白，切面实性胶冻样。", "recognize": "成对对称肿大的“大肾形实性卵巢”= Krukenberg 瘤（胃印戒细胞癌种植转移到卵巢）。", "official": "胃印戒细胞癌转移到卵巢（经典种植性转移代表）。", "diff": "作业名词解释必考词！", "img": "images/q47.jpg", "orig_file": "G09_Krukenberg瘤_大体.jpg", "organ": "卵巢", "accept": ["krukenberg", "库肯勃", "印戒细胞癌"], "blind": "blind/q47.jpg"}, {"id": "B04", "kind": "gross", "section": "分论", "from_bank": false, "name": "主动脉粥样硬化（目录必考补充 · 课程PPT原图）", "cue": "剖开主动脉内膜面满布【黄色脂纹、灰白蜡滴状纤维斑块、隆起灰黄粥样斑块】及溃疡/钙化", "features": "（14 页目录分论大体第 2，以第 07 章 PPT p15 原图补齐）主动脉纵剖内膜面散在黄白色隆起斑块、蜡滴状纤维斑块及粥瘤溃疡、出血、钙化。", "recognize": "长条纵剖大动脉内膜上坑坑洼洼铺满“黄色斑块 + 瓷白蜡滴 + 破溃出血”= 主动脉粥样硬化。", "official": "早期黄色脂纹 → 灰黄/灰白蜡滴状纤维斑块 → 纤维帽+深层黄色粥糜样物的粥样斑块 → 继发斑块内出血、破裂溃疡或钙盐沉着。", "diff": "好发主动脉后壁及分支开口，腹主动脉最重。", "img": "images/q48.jpg", "orig_file": "G11_主动脉粥样硬化_粥样斑块大体.jpg", "organ": "主动脉", "accept": ["主动脉粥样硬化", "动脉粥样硬化", "粥样硬化", "粥样斑块"], "blind": "blind/q48.jpg"}], "comparisons": [{"title": "高危对照 1：肝气球样变 vs 脂肪肝 vs 槟榔肝 vs 肝硬化假小叶（四大肝病变！）", "items": [{"label": "肝气球样变 (T01)", "img": "images/q01.jpg", "key": "核在正中间！胞质透亮如气球，旁有粉红正常肝细胞"}, {"label": "脂肪肝 (T02)", "img": "images/q02.jpg", "key": "大体均匀纯黄油腻；镜下边界锐利圆空泡、核挤向边缘"}, {"label": "槟榔肝 (T11)", "img": "images/q11.jpg", "key": "大体红黄相间麻点（红=中央淤血，黄=周边脂肪变）"}, {"label": "肝硬化假小叶 (T35)", "img": "images/q35.jpg", "key": "宽纤维间隔把肝切成一个个孤立花生/圆岛，中央静脉偏位或缺如"}]}, {"title": "高危对照 2：大叶性肺炎 vs 小叶性肺炎（呼吸系统必考双雄）", "items": [{"label": "大叶性肺炎 (T26)", "img": "images/q26.jpg", "key": "肺泡壁完整未破坏 + 全屏均匀填满 + 高倍满屏纤维素蜘蛛网"}, {"label": "小叶性肺炎 (T27)", "img": "images/q27.jpg", "key": "正中一根塞满深紫脓细胞的破坏细支气管 + 灶状分布 + 纤维素少"}]}, {"title": "高危对照 3：肠腺瘤 vs 直肠腺癌 vs FAP（肠道良恶性三兄弟）", "items": [{"label": "肠腺瘤 (T21)", "img": "images/q21.jpg", "key": "孤立带细长蒂桑葚 + 蘑菇纵切(A/S)，单层有杯状细胞不浸润"}, {"label": "直肠腺癌 (T23)", "img": "images/q23.jpg", "key": "歪瓜裂枣深紫厚壁腺管，多层极性消失、浸润肌层、无杯状细胞"}, {"label": "家族性腺瘤性息肉病 FAP (T24)", "img": "images/q24.jpg", "key": "整段结肠密布上百颗红褐鹅卵石样息肉，毫无平坦正常黏膜"}]}, {"title": "高危对照 4：食管鳞状细胞癌 vs 直肠腺癌（鳞癌 vs 腺癌）", "items": [{"label": "食管鳞状细胞癌 (T20)", "img": "images/q20.jpg", "key": "实性癌巢 C 位超大鲜粉红同心圆【角化珠】 + 细胞间桥"}, {"label": "直肠腺癌 (T23)", "img": "images/q23.jpg", "key": "恶性【腺管腔】结构 + 多层紊乱大核 + 无杯状细胞"}]}, {"title": "高危对照 5：肾贫血性梗死 vs 慢性肾盂肾炎瘢痕肾（两大肾大体）", "items": [{"label": "肾贫血性梗死 (T08)", "img": "images/q08.jpg", "key": "棕褐肾切面左上角一块边界锐利的【土黄色倒三角形/楔形灶】"}, {"label": "慢性肾盂肾炎瘢痕肾 (T37)", "img": "images/q37.jpg", "key": "表面满是宽大不规则深凹陷大坑（粗大瘢痕畸形）、双肾不对称"}]}, {"title": "高危对照 6：结核肉芽肿 vs 脾小动脉玻璃样变（无标题纯切片高频混！）", "items": [{"label": "结核肉芽肿 (T17)", "img": "images/q17.jpg", "key": "左半边空白肺泡网 + 右半边圆结节靶心嵌【马蹄形多核巨细胞】"}, {"label": "脾小动脉玻璃样变 (T04)", "img": "images/q04.jpg", "key": "满屏蓝紫小圆点（淋巴细胞）正中一颗【亮粉均质无结构厚壁圆环】"}]}, {"title": "高危对照 7：胃溃疡（良性） vs 急性化脓性阑尾炎（消化道两大镜下无标题真题）", "items": [{"label": "胃消化性溃疡 (T30)", "img": "images/q30.jpg", "key": "低倍全景巨大 V 字深坑 + 两侧深紫黏膜断崖（必背四层结构！）"}, {"label": "急性化脓性阑尾炎 (T34)", "img": "images/q34.jpg", "key": "残存肠杯状细胞黏膜破溃 + 漫山遍野深紫蓝中性粒细胞海洋"}]}, {"title": "高危对照 8：足干性坏疽 vs 肠湿性坏疽/出血性梗死", "items": [{"label": "足干性坏疽 (T10)", "img": "images/q10.jpg", "key": "四肢末端、干燥皱缩漆黑、与健康组织【分界线如刀切】"}, {"label": "肠湿性坏疽/出血性坏死 (T12)", "img": "images/q12.jpg", "key": "内脏肠袢、油亮肿胀暗紫黑红、与健康肠段【分界不清】"}]}]};
+const STORE = "pathology_teacher_bank_20261221_v2";
 const KIND_LABEL = { slide: "🔬 病理切片", gross: "🫀 大体标本", both: "🔬+🫀 大体+切片" };
 
 let state = (() => {
@@ -321,6 +365,21 @@ function updateStats() {
   const w = Object.values(state.wrong).filter(Boolean).length;
   document.getElementById("stMaster").textContent = `已掌握 ${m}/${DATA.items.length}`;
   document.getElementById("stWrong").textContent = `错题本 ${w}`;
+}
+
+function normStr(s) {
+  return (s || "").toLowerCase().replace(/[\s\(\)（）·、，,。.：:\-\/]/g, "");
+}
+function checkAnswer(item, userText) {
+  const u = normStr(userText);
+  if (!u || u.length < 2) return false;
+  for (const kw of item.accept) {
+    const k = normStr(kw);
+    if (u.includes(k) || (u.length >= 2 && k.includes(u) && u.length >= Math.min(3, k.length))) {
+      return true;
+    }
+  }
+  return false;
 }
 
 // Tabs
@@ -345,22 +404,14 @@ window.openLB = function(src, cap) {
 lb.addEventListener("click", () => lb.classList.remove("open"));
 document.addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("open"); });
 
-function renderMasksHTML(masks) {
-  if (!masks || !masks.length) return "";
-  return masks.map(b =>
-    `<div class="mask-box" style="top:${b[0]}%;left:${b[1]}%;width:${b[2]}%;height:${b[3]}%;">已遮挡答案</div>`
-  ).join("");
-}
-
 // ---------- TAB 1: QUIZ ----------
-let qPool = "bank", qList = [], qIdx = 0, qRev = false, maskOn = true;
+let qPool = "bank", qList = [], qIdx = 0, qRev = false, qUserAns = "", qGrade = null, qShowOrig = false;
 
 function rebuildQuiz(shuffle) {
   qList = DATA.items.filter(it => {
     if (qPool === "bank") return it.from_bank;
     if (qPool === "bank_slide") return it.from_bank && (it.kind === "slide" || it.kind === "both");
     if (qPool === "bank_gross") return it.from_bank && it.kind === "gross";
-    if (qPool === "unlabeled") return it.from_bank && (!it.masks || it.masks.length === 0);
     if (qPool === "wrong") return !!state.wrong[it.id];
     return true;
   });
@@ -370,9 +421,9 @@ function rebuildQuiz(shuffle) {
       [qList[i], qList[j]] = [qList[j], qList[i]];
     }
   }
-  qIdx = 0; qRev = false;
-  renderQuiz();
+  qIdx = 0; resetQState(); renderQuiz();
 }
+function resetQState() { qRev = false; qUserAns = ""; qGrade = null; qShowOrig = false; }
 
 document.getElementById("qPoolBtns").addEventListener("click", e => {
   if (!e.target.classList.contains("chip")) return;
@@ -382,10 +433,6 @@ document.getElementById("qPoolBtns").addEventListener("click", e => {
   rebuildQuiz(false);
 });
 document.getElementById("btnShuffle").addEventListener("click", () => rebuildQuiz(true));
-document.getElementById("chkMask").addEventListener("change", e => {
-  maskOn = e.target.checked;
-  renderQuiz();
-});
 
 function renderQuiz() {
   const box = document.getElementById("quizBox");
@@ -395,37 +442,57 @@ function renderQuiz() {
   }
   if (qIdx >= qList.length) qIdx = 0;
   const it = qList[qIdx];
-  const hideMask = (!maskOn) || qRev;
-  const srcBadge = it.from_bank ? `<span class="badge">老师题库原图</span>` : `<span class="badge badge-blue">目录补全</span>`;
+  const imgSrc = (qRev && qShowOrig) ? it.img : it.blind;
+  const srcBadge = it.from_bank ? `<span class="badge">老师题库</span>` : `<span class="badge badge-blue">目录补全</span>`;
+
+  let gradeHTML = "";
+  if (qRev) {
+    if (qGrade === true) {
+      gradeHTML = `<div class="grade-banner ok"><span>✅ 回答正确！你填写的是「${escapeHTML(qUserAns)}」</span><span>已自动标为掌握</span></div>`;
+    } else if (qGrade === false) {
+      gradeHTML = `<div class="grade-banner bad"><span>❌ 答案不匹配：你填写的是「${escapeHTML(qUserAns)}」</span><span>已自动加入错题本</span></div>`;
+    } else {
+      gradeHTML = `<div class="grade-banner info"><span>👀 直接查看答案</span><span>可手动标记掌握或加入错题本</span></div>`;
+    }
+  }
 
   box.innerHTML = `
     <div class="quiz-head">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <strong>第 ${qIdx + 1} / ${qList.length} 题</strong>
-        <span>${KIND_LABEL[it.kind]} · ${it.section}</span>
+        <span>${it.section}</span>
         ${srcBadge}
       </div>
-      <div style="font-size:.8rem;color:var(--muted);">快捷键：空格 揭晓 · ←/→ 切题</div>
+      <div style="font-size:.8rem;color:var(--muted);">彻底物理去字 · 放大也不会剧透</div>
     </div>
     <div class="quiz-body">
-      <div class="quiz-img-wrap" onclick="openLB('${it.img}', '${qRev ? it.id + ' ' + it.name : '点击关闭放大图'}')">
-        <div class="img-stage ${hideMask ? 'unmasked' : ''}">
-          <img src="${it.img}" alt="题库图片" />
-          ${renderMasksHTML(it.masks)}
+      <div class="organ-banner">
+        <div class="organ-main">
+          <span class="organ-label">📢 考场老师提示器官：</span>
+          <span class="organ-name">${it.organ}</span>
+          <span class="organ-kind">${KIND_LABEL[it.kind]}</span>
         </div>
+        ${qRev ? `<button class="btn" style="padding:4px 10px;font-size:.78rem;" onclick="toggleOrigImg()">${qShowOrig ? '切回无字盲测图' : '查看老师带字原图'}</button>` : `<span style="font-size:.78rem;opacity:.8;">请写出准确病变诊断</span>`}
       </div>
+
+      <div class="quiz-img-wrap" onclick="openLB('${imgSrc}', '${qRev ? it.id + ' ' + it.name : '提示器官：' + it.organ + '（点击关闭）'}')">
+        <img src="${imgSrc}" alt="考场盲测图" />
+      </div>
+
       ${!qRev ? `
-        <p style="text-align:center;color:var(--muted);margin:6px 0 12px;">
-          先在心里答出：<strong>① 病变名称 ② 怎么认出来的 ③ 2–3条踩分特征</strong>
-        </p>
+        <form class="input-row" onsubmit="submitQ(event)">
+          <input class="ans-input" id="qInput" type="text" autocomplete="off" placeholder="输入你的诊断答案（如：大叶性肺炎、槟榔肝…）回车判分" />
+          <button class="btn btn-primary" type="submit">提交判分</button>
+        </form>
         <div class="quiz-actions">
           <button class="btn" onclick="stepQ(-1)">← 上一题</button>
-          <button class="btn btn-primary" onclick="revQ()">揭晓答案与辨认方式（空格）</button>
+          <button class="btn" onclick="revQDirect()">直接看答案</button>
           <button class="btn" onclick="stepQ(1)">跳过 →</button>
         </div>
       ` : `
         <div class="answer-box">
-          <h3 style="margin:0 0 4px;color:var(--primary);font-size:1.12rem;">${it.id} · ${it.name}</h3>
+          ${gradeHTML}
+          <h3 style="margin:0 0 4px;color:var(--primary);font-size:1.12rem;">标准答案：${it.name}</h3>
           <div class="cue-box">⚡ 一秒辨认口诀：${it.cue}</div>
           <div class="kv"><strong>🔍 本图可见特征：</strong>${it.features}</div>
           <div class="kv"><strong>🧠 精准辨认方式：</strong>${it.recognize}</div>
@@ -440,24 +507,167 @@ function renderQuiz() {
       `}
     </div>
   `;
+  if (!qRev) {
+    const inp = document.getElementById("qInput");
+    if (inp && window.innerWidth > 768) inp.focus();
+  }
 }
-window.revQ = () => { qRev = true; renderQuiz(); };
-window.stepQ = d => { qIdx = (qIdx + d + qList.length) % qList.length; qRev = false; renderQuiz(); };
-window.markQ = ok => {
+
+function escapeHTML(s) {
+  return (s || "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+window.submitQ = function(e) {
+  e.preventDefault();
+  const val = (document.getElementById("qInput").value || "").trim();
+  if (!val) { revQDirect(); return; }
+  const it = qList[qIdx];
+  qUserAns = val;
+  qGrade = checkAnswer(it, val);
+  qRev = true;
+  qShowOrig = false;
+  state.mastered[it.id] = qGrade;
+  state.wrong[it.id] = !qGrade;
+  save();
+  renderQuiz();
+};
+window.revQDirect = function() { qRev = true; qGrade = null; qShowOrig = false; renderQuiz(); };
+window.toggleOrigImg = function() { qShowOrig = !qShowOrig; renderQuiz(); };
+window.stepQ = function(d) { qIdx = (qIdx + d + qList.length) % qList.length; resetQState(); renderQuiz(); };
+window.markQ = function(ok) {
   const it = qList[qIdx];
   state.mastered[it.id] = ok;
   state.wrong[it.id] = !ok;
-  save(); stepQ(1);
+  save();
+  stepQ(1);
 };
-document.addEventListener("keydown", e => {
-  if (!document.getElementById("panel-quiz").classList.contains("active")) return;
-  if (e.code === "Space") { e.preventDefault(); if (!qRev) revQ(); }
-  if (e.key === "ArrowRight") stepQ(1);
-  if (e.key === "ArrowLeft") stepQ(-1);
-});
 
-// ---------- TAB 2: BROWSE ----------
-let bFilter = "all", bQuery = "";
+// ---------- TAB 2: FULL MOCK EXAM ----------
+let exam = null;
+window.startExam = function(count, bankOnly) {
+  const pool = DATA.items.filter(it => !bankOnly || it.from_bank);
+  const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, Math.min(count, pool.length));
+  exam = { items: shuffled, answers: shuffled.map(() => ""), cur: 0, submitted: false };
+  renderExam();
+};
+
+function renderExam() {
+  const stage = document.getElementById("examStage");
+  const st = document.getElementById("examStatus");
+  if (!exam) {
+    st.innerHTML = "";
+    stage.innerHTML = `
+      <div class="quiz-card" style="padding:36px 24px;text-align:center;">
+        <h3 style="margin:0 0 8px;">📝 全真病理实习考场模拟</h3>
+        <p style="color:var(--muted);max-width:520px;margin:0 auto 18px;">
+          每题仅展示<strong>彻底去字的切片/大体图</strong>与<strong>老师口述的器官名称</strong>。请依次填写病变诊断，最后统一交卷批改，错题自动汇总。
+        </p>
+        <div class="quiz-actions">
+          <button class="btn btn-primary" onclick="startExam(10, true)">开始 10 题速测（老师题库）</button>
+          <button class="btn" onclick="startExam(20, true)">开始 20 题全真模拟</button>
+        </div>
+      </div>`;
+    return;
+  }
+  const answeredCnt = exam.answers.filter(a => a.trim().length > 0).length;
+  st.innerHTML = exam.submitted
+    ? `<span class="pill ok">已交卷</span>`
+    : `<span class="pill">已填 ${answeredCnt} / ${exam.items.length} 题</span> <button class="btn btn-primary" onclick="finishExam()">交卷批改</button>`;
+
+  if (!exam.submitted) {
+    const it = exam.items[exam.cur];
+    stage.innerHTML = `
+      <div class="quiz-card">
+        <div class="quiz-body">
+          <div class="exam-nav">
+            ${exam.items.map((_, i) => `
+              <button class="exam-dot ${i===exam.cur?'cur':''} ${exam.answers[i].trim()?'filled':''}" onclick="goExam(${i})">${i+1}</button>
+            `).join("")}
+          </div>
+          <div class="organ-banner">
+            <div class="organ-main">
+              <span class="organ-label">第 ${exam.cur+1} 题 · 考场器官提示：</span>
+              <span class="organ-name">${it.organ}</span>
+              <span class="organ-kind">${KIND_LABEL[it.kind]}</span>
+            </div>
+          </div>
+          <div class="quiz-img-wrap" onclick="openLB('${it.blind}', '第 ${exam.cur+1} 题 · 器官：${it.organ}')">
+            <img src="${it.blind}" alt="模拟考图" />
+          </div>
+          <form class="input-row" onsubmit="nextExam(event)">
+            <input class="ans-input" id="examInput" type="text" autocomplete="off" value="${escapeHTML(exam.answers[exam.cur])}" placeholder="填写本题病变诊断（回车自动下一题）" oninput="saveExamInput(this.value)" />
+            <button class="btn btn-primary" type="submit">${exam.cur < exam.items.length - 1 ? '下一题 →' : '交卷批改'}</button>
+          </form>
+          <div class="quiz-actions">
+            <button class="btn" onclick="goExam(${Math.max(0, exam.cur-1)})" ${exam.cur===0?'disabled':''}>← 上一题</button>
+            <button class="btn btn-ok" onclick="finishExam()">立即交卷批改</button>
+          </div>
+        </div>
+      </div>`;
+    const inp = document.getElementById("examInput");
+    if (inp && window.innerWidth > 768) inp.focus();
+  } else {
+    let correct = 0;
+    const results = exam.items.map((it, i) => {
+      const ok = checkAnswer(it, exam.answers[i]);
+      if (ok) correct++;
+      return { it, ans: exam.answers[i], ok };
+    });
+    const score = Math.round((correct / exam.items.length) * 100);
+    stage.innerHTML = `
+      <div class="bar" style="background:${score>=80?'var(--green-soft)':'var(--amber-soft)'};border-color:${score>=80?'var(--green-border)':'var(--amber-border)'};">
+        <div>
+          <strong style="font-size:1.15rem;">本次得分：${score} 分（对 ${correct} / ${exam.items.length} 题）</strong>
+          <span style="margin-left:10px;font-size:.86rem;color:var(--muted);">答错的题目可一键导入错题本专项重刷</span>
+        </div>
+        <div class="row">
+          <button class="btn btn-warn" onclick="importExamWrongs()">★ 将本次错题全部加入错题本</button>
+          <button class="btn btn-primary" onclick="startExam(${exam.items.length}, true)">再考一套</button>
+        </div>
+      </div>
+      ${results.map((r, i) => `
+        <div class="exam-result-card" style="border-left:5px solid ${r.ok?'var(--green)':'var(--amber)'};">
+          <img src="${r.it.img}" alt="${r.it.name}" onclick="openLB('${r.it.img}', '${r.it.id} ${r.it.name}')" />
+          <div>
+            <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+              <strong>第 ${i+1} 题 · 提示器官：${r.it.organ}（${KIND_LABEL[r.it.kind]}）</strong>
+              <span class="pill ${r.ok?'ok':'warn'}">${r.ok ? '✅ 正确' : '❌ 错误'}</span>
+            </div>
+            <div class="kv">你的作答：<strong>${r.ans ? escapeHTML(r.ans) : '（未作答）'}</strong> ｜ 标准答案：<strong style="color:var(--primary);">${r.it.name}</strong></div>
+            <div class="cue-box" style="margin:6px 0;padding:6px 10px;font-size:.85rem;">⚡ 秒认：${r.it.cue}</div>
+            <div class="kv" style="font-size:.84rem;color:var(--muted);"><strong>要点：</strong>${r.it.official}</div>
+          </div>
+        </div>
+      `).join("")}`;
+  }
+}
+window.saveExamInput = v => { if (exam) exam.answers[exam.cur] = v; };
+window.goExam = i => { if (!exam) return; exam.cur = i; renderExam(); };
+window.nextExam = e => {
+  e.preventDefault();
+  if (!exam) return;
+  if (exam.cur < exam.items.length - 1) { exam.cur++; renderExam(); }
+  else finishExam();
+};
+window.finishExam = () => {
+  if (!exam) return;
+  exam.submitted = true;
+  renderExam();
+};
+window.importExamWrongs = () => {
+  if (!exam) return;
+  let cnt = 0;
+  exam.items.forEach((it, i) => {
+    const ok = checkAnswer(it, exam.answers[i]);
+    if (!ok) { state.wrong[it.id] = true; state.mastered[it.id] = false; cnt++; }
+    else { state.mastered[it.id] = true; state.wrong[it.id] = false; }
+  });
+  save();
+  alert(`已将本次 ${cnt} 道错题加入错题本！可切换到「考场盲测练习 → 仅刷错题本」专项重练。`);
+};
+
+// ---------- TAB 3: BROWSE ----------
+let bFilter = "all", bQuery = "", bUseBlind = false;
 document.getElementById("bFilters").addEventListener("click", e => {
   if (!e.target.classList.contains("chip")) return;
   document.querySelectorAll("#bFilters .chip").forEach(c => c.classList.remove("active"));
@@ -472,6 +682,10 @@ document.getElementById("searchBox").addEventListener("input", e => {
 document.getElementById("chkBlur").addEventListener("change", e => {
   document.getElementById("cardGrid").classList.toggle("blur-on", e.target.checked);
 });
+document.getElementById("chkBlindBrowse").addEventListener("change", e => {
+  bUseBlind = e.target.checked;
+  renderBrowse();
+});
 
 function renderBrowse() {
   const g = document.getElementById("cardGrid");
@@ -481,7 +695,7 @@ function renderBrowse() {
     if (["总论","分论"].includes(bFilter) && it.section !== bFilter) return false;
     if (bFilter === "wrong" && !state.wrong[it.id]) return false;
     if (bQuery) {
-      const txt = (it.id + it.name + it.cue + it.features + it.recognize + it.official + it.diff).toLowerCase();
+      const txt = (it.id + it.organ + it.name + it.cue + it.features + it.recognize + it.official + it.diff).toLowerCase();
       if (!txt.includes(bQuery)) return false;
     }
     return true;
@@ -492,15 +706,16 @@ function renderBrowse() {
   }
   g.innerHTML = list.map(it => {
     const isM = !!state.mastered[it.id], isW = !!state.wrong[it.id];
+    const src = bUseBlind ? it.blind : it.img;
     return `
       <article class="card ${isM?'mastered':''} ${isW?'wrong':''}">
-        <div class="card-img" onclick="openLB('${it.img}', '${it.id} ${it.name}')">
-          <span class="tag-tl">${it.id} · ${KIND_LABEL[it.kind]} · ${it.section}</span>
-          <span class="tag-br">${it.from_bank ? '老师题库原图' : '目录补全'} · 点击放大</span>
-          <div class="img-stage unmasked"><img src="${it.img}" alt="${it.name}" loading="lazy" /></div>
+        <div class="card-img" onclick="openLB('${src}', '${it.id} · 器官：${it.organ} · ${it.name}')">
+          <span class="tag-tl">${it.id} · ${KIND_LABEL[it.kind]}</span>
+          <span class="tag-organ">器官：${it.organ}</span>
+          <img src="${src}" alt="${it.name}" loading="lazy" />
         </div>
         <div class="card-content" onclick="this.parentElement.classList.toggle('revealed')">
-          <h3 class="card-title">${it.name}</h3>
+          <h3 class="card-title hideable">${it.name}</h3>
           <div class="cue-box hideable" style="margin:2px 0;font-size:.84rem;">⚡ ${it.cue}</div>
           <div class="kv hideable" style="font-size:.84rem;"><strong>特征：</strong>${it.features}</div>
           <div class="kv hideable" style="font-size:.84rem;"><strong>辨认：</strong>${it.recognize}</div>
@@ -520,7 +735,7 @@ function renderBrowse() {
 window.togM = id => { state.mastered[id] = !state.mastered[id]; if (state.mastered[id]) state.wrong[id] = false; save(); renderBrowse(); };
 window.togW = id => { state.wrong[id] = !state.wrong[id]; if (state.wrong[id]) state.mastered[id] = false; save(); renderBrowse(); };
 
-// ---------- TAB 3: COMPARE ----------
+// ---------- TAB 4: COMPARE ----------
 function renderCompare() {
   document.getElementById("panel-compare").innerHTML = DATA.comparisons.map(c => `
     <div class="cmp-box">
@@ -540,12 +755,13 @@ function renderCompare() {
   `).join("");
 }
 
-// ---------- TAB 4: TABLE ----------
+// ---------- TAB 5: TABLE ----------
 function renderTable(onlyBank) {
   const rows = DATA.items.filter(it => !onlyBank || it.from_bank);
   document.getElementById("tblBody").innerHTML = rows.map(it => `
-    <tr style="cursor:pointer;" onclick="openLB('${it.img}', '${it.id} ${it.name} — ${it.cue}')">
+    <tr style="cursor:pointer;" onclick="openLB('${it.img}', '${it.id} · 器官：${it.organ} · ${it.name}')">
       <td><strong>${it.id}</strong></td>
+      <td style="white-space:nowrap;"><span class="pill" style="background:#fef3c7;color:#92400e;">${it.organ}</span></td>
       <td style="white-space:nowrap;">${KIND_LABEL[it.kind]}</td>
       <td><strong>${it.name}</strong></td>
       <td style="color:var(--primary);font-weight:600;">${it.cue}</td>
@@ -569,6 +785,7 @@ document.getElementById("btnReset").addEventListener("click", () => {
 // Init
 updateStats();
 rebuildQuiz(false);
+renderExam();
 renderBrowse();
 renderCompare();
 renderTable(false);
